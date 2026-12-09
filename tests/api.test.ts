@@ -9,6 +9,7 @@ import { hasUngroundedPrices } from '../api/_lib/knowledge';
 type Call = { url: string; init: RequestInit };
 let calls: Call[] = [];
 let llmReply = '';
+let rateLimitOnce = false;
 
 beforeEach(() => {
   calls = [];
@@ -17,6 +18,10 @@ beforeEach(() => {
     vi.fn(async (url: string, init: RequestInit) => {
       calls.push({ url, init });
       if (url.includes('/chat/completions')) {
+        if (rateLimitOnce) {
+          rateLimitOnce = false;
+          return new Response('{"error":{"message":"Rate limit reached. Please try again in 0.05s."}}', { status: 429 });
+        }
         return new Response(JSON.stringify({ choices: [{ message: { content: llmReply } }] }), { status: 200 });
       }
       if (url.includes('script.google.com')) return new Response(JSON.stringify({ ok: true }), { status: 200 });
@@ -68,6 +73,14 @@ describe('answer action', () => {
     llmReply = JSON.stringify({ answer: 'The HOA fee is $1,250 a year.', listingIds: [], confident: true, wantsHuman: false });
     const res = await post({ action: 'answer', question: 'What is the HOA fee?', voice: 'luxury' });
     expect(res).toMatchObject({ answer: '', confident: false });
+  });
+
+  it('waits and retries once when the provider is rate-limited', async () => {
+    rateLimitOnce = true;
+    llmReply = JSON.stringify({ answer: 'We are open Monday to Saturday.', listingIds: [], confident: true, wantsHuman: false });
+    const res = await post({ action: 'answer', question: 'hours?', voice: 'friendly' });
+    expect(res.answer).toBe('We are open Monday to Saturday.');
+    expect(calls.filter((c) => c.url.includes('/chat/completions'))).toHaveLength(2);
   });
 
   it('tells the widget to answer offline when no key is set', async () => {

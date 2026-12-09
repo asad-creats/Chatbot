@@ -41,21 +41,33 @@ function openAICompatible(name: string, baseUrl: string, apiKey: string, model: 
     name,
     model,
     async complete(messages, { json = false, maxTokens = 400, temperature = 0.2 } = {}) {
-      const res = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature,
-          // Reasoning models (gpt-oss) spend part of max_tokens thinking before
-          // they answer: keep the thinking short and leave room for the reply.
-          max_tokens: reasoning ? maxTokens + 1200 : maxTokens,
-          ...(reasoning ? { reasoning_effort: 'low' } : {}),
-          ...(json ? { response_format: { type: 'json_object' } } : {}),
-        }),
-        signal: AbortSignal.timeout(20_000),
-      });
+      const send = () =>
+        fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature,
+            // Reasoning models (gpt-oss) spend part of max_tokens thinking before
+            // they answer: keep the thinking short and leave room for the reply.
+            max_tokens: reasoning ? maxTokens + 800 : maxTokens,
+            ...(reasoning ? { reasoning_effort: 'low' } : {}),
+            ...(json ? { response_format: { type: 'json_object' } } : {}),
+          }),
+          signal: AbortSignal.timeout(20_000),
+        });
+
+      let res = await send();
+      // Free tiers have a per-minute token limit. When the provider says "try
+      // again in a few seconds", wait once rather than failing the visitor.
+      if (res.status === 429) {
+        const wait = retryAfterSeconds(res.headers.get('retry-after'), await res.clone().text().catch(() => ''));
+        if (wait !== null && wait <= 6) {
+          await new Promise((r) => setTimeout(r, Math.ceil(wait * 1000) + 250));
+          res = await send();
+        }
+      }
       if (!res.ok) {
         const detail = await res.text().catch(() => '');
         throw new Error(`${name} API error ${res.status}: ${detail.slice(0, 300)}`);
@@ -64,6 +76,15 @@ function openAICompatible(name: string, baseUrl: string, apiKey: string, model: 
       return data.choices?.[0]?.message?.content ?? '';
     },
   };
+}
+
+/** Seconds to wait from a Retry-After header or a "try again in 2.73s" message. */
+export function retryAfterSeconds(header: string | null, body: string): number | null {
+  const fromHeader = header !== null ? Number(header) : NaN;
+  if (Number.isFinite(fromHeader)) return fromHeader;
+  const m = /try again in ([\d.]+)\s*(ms|s)\b/i.exec(body);
+  if (!m) return null;
+  return m[2].toLowerCase() === 'ms' ? Number(m[1]) / 1000 : Number(m[1]);
 }
 
 /** Returns the configured provider, or null when no API key is set. */
