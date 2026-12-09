@@ -18,6 +18,13 @@
 
 const SHEET_NAME = 'Leads';
 
+/**
+ * Leave empty when the script is bound to the Sheet (Extensions → Apps Script).
+ * For a standalone script (script.google.com → New project), paste the Sheet's
+ * ID here — the long string between /d/ and /edit in the Sheet's URL.
+ */
+const SPREADSHEET_ID = '';
+
 /** Column order in the sheet → field name in the lead JSON. */
 const COLUMNS = [
   ['Timestamp', 'timestamp'],
@@ -91,7 +98,7 @@ function doGet() {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
