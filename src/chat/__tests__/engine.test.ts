@@ -66,6 +66,33 @@ describe('buyer qualification flow', () => {
     expect(engine.quickReplies().map((r) => r.label)).toContain('$300–500k');
   });
 
+  it('does not take a personal remark as the area, and asks again', async () => {
+    const { engine, click, ask, botTexts } = setup({ answer: "I'm so sorry to hear that. I hope she feels better soon." });
+    await engine.start();
+    await click('Buying');
+    await engine.send('my mom is sick');
+    expect(ask).toHaveBeenCalledOnce();
+    expect(engine.getState().profile.area).toBeFalsy();
+    expect(engine.getState().step).toBe('buyer_area');
+    expect(botTexts()).not.toMatch(/My Mom Is Sick/);
+    expect(botTexts()).toMatch(/sorry to hear/);
+    expect(engine.quickReplies().map((r) => r.label)).toContain('Cary');
+    // A real town outside the core areas is still accepted.
+    await engine.send('Chapel Hill');
+    expect(engine.getState().profile.area).toBe('Chapel Hill');
+    expect(engine.getState().step).toBe('buyer_budget');
+  });
+
+  it('accepts a name that starts with a question word', async () => {
+    const { engine, ask } = setup();
+    await engine.start();
+    await engine.talkToAgent();
+    await engine.send('Will Mayfield');
+    expect(ask).not.toHaveBeenCalled();
+    expect(engine.getState().profile.name).toBe('Will Mayfield');
+    expect(engine.getState().step).toBe('contact_phone');
+  });
+
   it('logs unanswered questions and offers a human', async () => {
     const { engine, click } = setup({ answer: '', confident: false });
     await engine.start();

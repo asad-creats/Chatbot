@@ -12,6 +12,32 @@ const ok = <T,>(value: T): Parsed<T> => ({ ok: true, value });
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
+/**
+ * Everyday words that show up in sentences but not in place names or people's
+ * names ("my mom is sick", "i dont know yet"). Deliberately excludes words
+ * that are also names, like "will" or "may".
+ */
+const SENTENCE_WORDS = new Set(
+  ("i i'm im i've ive i'd me my mine myself you you're your we we're our us they they're them their he he's she she's his her it it's its " +
+    "is am are was were be been being have has had do does did don't dont doesn't didn't not can't cant won't wont " +
+    "want wanna need just really very so because but if then than please thanks thank lol haha idk hmm ok okay " +
+    "sick ill sorry hi hello hey this that these those what why how who there here about with").split(' '),
+);
+
+/** True when the text contains words that make it read like a sentence, not a name. */
+export function readsLikeSentence(text: string): boolean {
+  return norm(text)
+    .replace(/[’]/g, "'")
+    .split(/[^\p{L}']+/u)
+    .some((w) => SENTENCE_WORDS.has(w));
+}
+
+/** 1–4 words of letters that could plausibly be a town ("Chapel Hill", "Holly Springs"). */
+export function looksLikePlaceName(text: string): boolean {
+  const t = text.trim();
+  return wordCount(t) >= 1 && wordCount(t) <= 4 && t.length <= 40 && /^[\p{L} .'’-]+$/u.test(t) && !readsLikeSentence(t);
+}
+
 /** Heuristic: does this message read like a question rather than an answer? */
 export function looksLikeQuestion(text: string): boolean {
   const t = norm(text);
@@ -194,10 +220,13 @@ export function parseName(text: string): Parsed<string> {
   let t = text.trim().replace(/\s+/g, ' ');
   t = t.replace(/^(hi|hello|hey)[,!.]?\s+/i, '').replace(/^(my name is|my name's|i'm|i am|it's|this is|call me)\s+/i, '');
   t = t.replace(/[.!]+$/, '');
-  if (looksLikeQuestion(text) || /\d|@/.test(t)) return fail;
+  // A "?" means a question; question words without one ("what are your hours")
+  // are caught by readsLikeSentence, so a name like "Will Mayfield" still works.
+  if (text.includes('?') || /\d|@/.test(t)) return fail;
   const words = t.split(' ');
   if (words.length < 1 || words.length > 4 || t.length < 2 || t.length > 60) return fail;
   if (!/^[\p{L}][\p{L}'’.\- ]*$/u.test(t)) return fail;
+  if (readsLikeSentence(t)) return fail; // "my mom is sick" isn't a name
   if (/^(no|yes|skip|none|n\/a|nope|ok|okay|sure|thanks|thank you|hi|hello|hey|buying|selling)$/i.test(t)) return fail;
   // Title-case each word for the CRM ("jordan lee" → "Jordan Lee").
   return ok(words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));

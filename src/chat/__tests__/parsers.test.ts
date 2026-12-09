@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractAmounts,
+  looksLikePlaceName,
   looksLikeQuestion,
   parseBeds,
   parseBudget,
@@ -62,6 +63,17 @@ describe('other answers', () => {
     expect(parseEmail('jordan@example').ok).toBe(false);
     expect(parseName("hi, I'm jordan lee")).toEqual({ ok: true, value: 'Jordan Lee' });
     expect(parseName('what are your hours?').ok).toBe(false);
+    expect(parseName('my mom is sick').ok).toBe(false);
+    expect(parseName('Will Mayfield').ok).toBe(true);
+  });
+
+  it('tells place names from sentences', () => {
+    for (const place of ['Chapel Hill', 'Holly Springs', 'Fuquay-Varina', 'Garner', "Coeur d'Alene"]) {
+      expect(looksLikePlaceName(place), place).toBe(true);
+    }
+    for (const text of ['my mom is sick', 'i dont know', 'lol', 'hello there', 'its for my son']) {
+      expect(looksLikePlaceName(text), text).toBe(false);
+    }
   });
 
   it('spots questions', () => {

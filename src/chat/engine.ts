@@ -17,6 +17,8 @@ import { AREAS, getListing, formatPrice, LISTINGS } from './knowledge';
 import {
   findArea,
   isSkip,
+  looksLikePlaceName,
+  readsLikeSentence,
   looksLikeQuestion,
   parseBeds,
   parseBudget,
@@ -377,14 +379,20 @@ export class ChatEngine {
     if (step === 'done') return this.answerQuestion(input);
 
     // Typed text that reads like a question → LLM, then back to the flow.
-    const isQuestion = !fromButton && looksLikeQuestion(input) && !(step === 'contact_email' && input.includes('@'));
+    const isQuestion =
+      !fromButton &&
+      looksLikeQuestion(input) &&
+      !(step === 'contact_email' && input.includes('@')) &&
+      !(step === 'contact_name' && parseName(input).ok); // "Will Mayfield" is a name, not a question
     if (isQuestion) return this.answerQuestion(input);
 
     const handled = await this.applyAnswer(step, input, fromButton);
     if (handled) return;
 
     // Not a valid answer: long free text is probably a statement/question for the LLM.
-    if (wordCount(input) > 5) return this.answerQuestion(input);
+    // Not an answer: a statement ("my mom is sick") or long free text goes to the
+    // answerer, which replies and then returns to the question.
+    if (wordCount(input) > 5 || readsLikeSentence(input)) return this.answerQuestion(input);
     await this.say([{ key: this.invalidKeyFor(step) }]);
     await this.reprompt(false);
   }
@@ -430,7 +438,7 @@ export class ChatEngine {
           this.setProfile({ area: served });
         } else if (NOT_SURE.test(input) || /anywhere/i.test(input)) {
           this.setProfile({ area: '' });
-        } else if (wordCount(input) <= 4 && /^[\p{L} .'-]+$/u.test(input)) {
+        } else if (looksLikePlaceName(input)) {
           // A town we don't cover — accept it, but be upfront.
           const area = input.replace(/\b\w/g, (c) => c.toUpperCase());
           this.setProfile({ area });
