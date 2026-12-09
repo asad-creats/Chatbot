@@ -1,0 +1,2952 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T20:34:03.985Z",
+  "conversations": [
+    {
+      "id": "c_seed_01",
+      "voice": "friendly",
+      "minutesAgo": 42,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email",
+        "viewing"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_01",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Cary",
+          "offsetSec": 26
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 32
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 40
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 44
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 51
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 55
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 64
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 69
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 82
+        },
+        {
+          "role": "bot",
+          "text": "Nothing’s a perfect match right now, but these are close 👇",
+          "offsetSec": 87
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 118 Maple Crest Ct, Cary ($389,000); 441 Salem Station Dr, Apex ($369,000); 2715 Beaver Pond Ln, Apex ($495,000)]",
+          "offsetSec": 95
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 101
+        },
+        {
+          "role": "user",
+          "text": "Maya Thompson",
+          "offsetSec": 110
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Maya! What’s the best number to reach you? 📱",
+          "offsetSec": 115
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0134",
+          "offsetSec": 125
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 130
+        },
+        {
+          "role": "user",
+          "text": "maya.t@example.com",
+          "offsetSec": 141
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Maya! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 148
+        },
+        {
+          "role": "user",
+          "text": "I’d like to book a viewing of 118 Maple Crest Ct.",
+          "offsetSec": 166
+        },
+        {
+          "role": "bot",
+          "text": "You’re booked in! 🗓️ An agent will call you shortly at (919) 555-0134 to set a time for 118 Maple Crest Ct.",
+          "offsetSec": 173
+        }
+      ]
+    },
+    {
+      "id": "c_seed_02",
+      "voice": "luxury",
+      "minutesAgo": 95,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email",
+        "handoff"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_02",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 30
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 37
+        },
+        {
+          "role": "user",
+          "text": "$500–750k",
+          "offsetSec": 45
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms would you require?",
+          "offsetSec": 49
+        },
+        {
+          "role": "user",
+          "text": "4+",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move?",
+          "offsetSec": 60
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 69
+        },
+        {
+          "role": "bot",
+          "text": "Have you been pre-approved for a mortgage, or will you be purchasing with cash?",
+          "offsetSec": 75
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 88
+        },
+        {
+          "role": "bot",
+          "text": "Thank you. Based on your criteria, these residences may be of interest:",
+          "offsetSec": 94
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 2108 Glenwood Ridge Ln, Raleigh ($689,000); 904 Laurel Bluff Dr, Cary ($575,000)]",
+          "offsetSec": 101
+        },
+        {
+          "role": "bot",
+          "text": "I can have an agent send you full details and arrange viewings. May I take your name?",
+          "offsetSec": 107
+        },
+        {
+          "role": "user",
+          "text": "Daniel Okafor",
+          "offsetSec": 116
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Daniel. What is the best telephone number to reach you?",
+          "offsetSec": 122
+        },
+        {
+          "role": "user",
+          "text": "(984) 555-0112",
+          "offsetSec": 132
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 138
+        },
+        {
+          "role": "user",
+          "text": "d.okafor@example.com",
+          "offsetSec": 149
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Daniel. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 158
+        },
+        {
+          "role": "user",
+          "text": "Can someone call me today?",
+          "offsetSec": 171
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Daniel. An agent will call you shortly at (984) 555-0112.",
+          "offsetSec": 177
+        }
+      ]
+    },
+    {
+      "id": "c_seed_03",
+      "voice": "friendly",
+      "minutesAgo": 260,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_03",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Apex",
+          "offsetSec": 26
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 32
+        },
+        {
+          "role": "user",
+          "text": "How do viewings work?",
+          "offsetSec": 43
+        },
+        {
+          "role": "bot",
+          "text": "Tap “Book a viewing” on any listing and share your name and number — an agent will call to confirm a time, usually within one business day. 🏡",
+          "offsetSec": 52
+        },
+        {
+          "role": "bot",
+          "text": "Back to it! 👇",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 62
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 70
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 74
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 81
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 85
+        },
+        {
+          "role": "user",
+          "text": "3–6 months",
+          "offsetSec": 94
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 99
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 112
+        },
+        {
+          "role": "bot",
+          "text": "Nice! Here are a few homes that fit 👇",
+          "offsetSec": 117
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 2715 Beaver Pond Ln, Apex ($495,000); 441 Salem Station Dr, Apex ($369,000)]",
+          "offsetSec": 124
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 130
+        },
+        {
+          "role": "user",
+          "text": "Priya Raman",
+          "offsetSec": 139
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Priya! What’s the best number to reach you? 📱",
+          "offsetSec": 144
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0187",
+          "offsetSec": 154
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 159
+        },
+        {
+          "role": "user",
+          "text": "priya.raman@example.com",
+          "offsetSec": 171
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Priya! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 178
+        }
+      ]
+    },
+    {
+      "id": "c_seed_04",
+      "voice": "luxury",
+      "minutesAgo": 410,
+      "intent": "seller",
+      "steps": [
+        "intent",
+        "seller_address",
+        "seller_type",
+        "seller_timeline",
+        "seller_valuation",
+        "contact_name",
+        "contact_phone",
+        "handoff"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_04",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Selling",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Wonderful. What is the address — or at least the town — of the property you are looking to sell?",
+          "offsetSec": 24
+        },
+        {
+          "role": "user",
+          "text": "1820 Club Blvd, Durham",
+          "offsetSec": 36
+        },
+        {
+          "role": "bot",
+          "text": "And what type of property is it?",
+          "offsetSec": 40
+        },
+        {
+          "role": "user",
+          "text": "Single-family",
+          "offsetSec": 49
+        },
+        {
+          "role": "bot",
+          "text": "When would you ideally like to sell?",
+          "offsetSec": 53
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 62
+        },
+        {
+          "role": "bot",
+          "text": "Have you had a professional valuation recently?",
+          "offsetSec": 67
+        },
+        {
+          "role": "user",
+          "text": "No — I’d like one",
+          "offsetSec": 77
+        },
+        {
+          "role": "bot",
+          "text": "For reference, here is what we are currently marketing in Durham:",
+          "offsetSec": 83
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 620 Mill Village Way, Unit 312, Durham ($335,000); 1503 Hope Valley Trl, Durham ($459,000)]",
+          "offsetSec": 90
+        },
+        {
+          "role": "bot",
+          "text": "An agent can prepare a complimentary market valuation for you. May I take your name?",
+          "offsetSec": 96
+        },
+        {
+          "role": "user",
+          "text": "Marcus Bell",
+          "offsetSec": 105
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Marcus. What is the best telephone number to reach you?",
+          "offsetSec": 111
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0156",
+          "offsetSec": 121
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 127
+        },
+        {
+          "role": "user",
+          "text": "Skip",
+          "offsetSec": 134
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Marcus. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 143
+        },
+        {
+          "role": "user",
+          "text": "Actually, can I talk to a real person?",
+          "offsetSec": 159
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Marcus. An agent will call you shortly at (919) 555-0156.",
+          "offsetSec": 165
+        }
+      ]
+    },
+    {
+      "id": "c_seed_05",
+      "voice": "friendly",
+      "minutesAgo": 780,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_05",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 27
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 33
+        },
+        {
+          "role": "user",
+          "text": "How do I get pre-approved?",
+          "offsetSec": 46
+        },
+        {
+          "role": "bot",
+          "text": "Reach out to a mortgage lender with recent pay stubs, W-2s, bank statements and ID — they’ll usually issue a pre-approval letter in 1–3 business days. We can share local lenders too! 🏦",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "Back to it! 👇",
+          "offsetSec": 60
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 66
+        },
+        {
+          "role": "user",
+          "text": "Under $300k",
+          "offsetSec": 75
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 79
+        },
+        {
+          "role": "user",
+          "text": "1+",
+          "offsetSec": 86
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 90
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 99
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 104
+        },
+        {
+          "role": "user",
+          "text": "No",
+          "offsetSec": 111
+        },
+        {
+          "role": "bot",
+          "text": "Nothing’s a perfect match right now, but these are close 👇",
+          "offsetSec": 116
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 315 Fayette Park Way, Unit 4B, Raleigh ($289,000); 209 Brick Kiln Ct, Wake Forest ($259,000)]",
+          "offsetSec": 123
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 129
+        },
+        {
+          "role": "user",
+          "text": "Sofia Alvarez",
+          "offsetSec": 138
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Sofia! What’s the best number to reach you? 📱",
+          "offsetSec": 143
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0171",
+          "offsetSec": 153
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 158
+        },
+        {
+          "role": "user",
+          "text": "Skip",
+          "offsetSec": 165
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Sofia! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 172
+        }
+      ]
+    },
+    {
+      "id": "c_seed_06",
+      "voice": "friendly",
+      "minutesAgo": 1150,
+      "intent": "browser",
+      "steps": [
+        "intent",
+        "browse_area",
+        "browse_offer",
+        "contact_name",
+        "contact_phone",
+        "contact_email"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_06",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Just browsing",
+          "offsetSec": 15
+        },
+        {
+          "role": "bot",
+          "text": "Totally fine! 😊 Any area you’re curious about?",
+          "offsetSec": 20
+        },
+        {
+          "role": "user",
+          "text": "Wake Forest",
+          "offsetSec": 29
+        },
+        {
+          "role": "bot",
+          "text": "Here are a few favorites right now ✨",
+          "offsetSec": 33
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 3320 Heritage Oaks Dr, Wake Forest ($879,000); 209 Brick Kiln Ct, Wake Forest ($259,000)]",
+          "offsetSec": 40
+        },
+        {
+          "role": "bot",
+          "text": "Want us to send you new listings as they drop? 📬",
+          "offsetSec": 45
+        },
+        {
+          "role": "user",
+          "text": "Yes, send me listings",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "Love it! What’s your name? 😊",
+          "offsetSec": 60
+        },
+        {
+          "role": "user",
+          "text": "Ethan Brooks",
+          "offsetSec": 69
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Ethan! What’s the best number to reach you? 📱",
+          "offsetSec": 74
+        },
+        {
+          "role": "user",
+          "text": "(984) 555-0193",
+          "offsetSec": 84
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 89
+        },
+        {
+          "role": "user",
+          "text": "ethan.brooks@example.com",
+          "offsetSec": 101
+        },
+        {
+          "role": "bot",
+          "text": "Done! 🎉 We’ll send new listings your way, Ethan.",
+          "offsetSec": 106
+        }
+      ]
+    },
+    {
+      "id": "c_seed_07",
+      "voice": "luxury",
+      "minutesAgo": 1620,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_07",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Durham",
+          "offsetSec": 30
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 37
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 45
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms would you require?",
+          "offsetSec": 49
+        },
+        {
+          "role": "user",
+          "text": "2+",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move?",
+          "offsetSec": 60
+        },
+        {
+          "role": "user",
+          "text": "6+ months",
+          "offsetSec": 68
+        },
+        {
+          "role": "bot",
+          "text": "Have you been pre-approved for a mortgage, or will you be purchasing with cash?",
+          "offsetSec": 74
+        },
+        {
+          "role": "user",
+          "text": "Not sure",
+          "offsetSec": 82
+        },
+        {
+          "role": "bot",
+          "text": "Thank you. Based on your criteria, these residences may be of interest:",
+          "offsetSec": 88
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 620 Mill Village Way, Unit 312, Durham ($335,000); 1503 Hope Valley Trl, Durham ($459,000)]",
+          "offsetSec": 95
+        },
+        {
+          "role": "bot",
+          "text": "I can have an agent send you full details and arrange viewings. May I take your name?",
+          "offsetSec": 101
+        },
+        {
+          "role": "user",
+          "text": "Grace Kim",
+          "offsetSec": 109
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Grace. What is the best telephone number to reach you?",
+          "offsetSec": 115
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0128",
+          "offsetSec": 125
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 131
+        },
+        {
+          "role": "user",
+          "text": "gracekim@example.com",
+          "offsetSec": 142
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Grace. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 151
+        }
+      ]
+    },
+    {
+      "id": "c_seed_08",
+      "voice": "luxury",
+      "minutesAgo": 2300,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email",
+        "viewing"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_08",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Wake Forest",
+          "offsetSec": 31
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 38
+        },
+        {
+          "role": "user",
+          "text": "$750k+",
+          "offsetSec": 46
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms would you require?",
+          "offsetSec": 50
+        },
+        {
+          "role": "user",
+          "text": "4+",
+          "offsetSec": 57
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move?",
+          "offsetSec": 61
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 70
+        },
+        {
+          "role": "bot",
+          "text": "Have you been pre-approved for a mortgage, or will you be purchasing with cash?",
+          "offsetSec": 76
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 89
+        },
+        {
+          "role": "bot",
+          "text": "Nothing matches every criterion at present, but these come closest:",
+          "offsetSec": 95
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 3320 Heritage Oaks Dr, Wake Forest ($879,000); 2108 Glenwood Ridge Ln, Raleigh ($689,000)]",
+          "offsetSec": 102
+        },
+        {
+          "role": "bot",
+          "text": "I can have an agent send you full details and arrange viewings. May I take your name?",
+          "offsetSec": 108
+        },
+        {
+          "role": "user",
+          "text": "James Whitfield",
+          "offsetSec": 118
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, James. What is the best telephone number to reach you?",
+          "offsetSec": 124
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0140",
+          "offsetSec": 134
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 140
+        },
+        {
+          "role": "user",
+          "text": "jwhitfield@example.com",
+          "offsetSec": 152
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, James. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 161
+        },
+        {
+          "role": "user",
+          "text": "I’d like to book a viewing of 3320 Heritage Oaks Dr.",
+          "offsetSec": 180
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, James. An agent will call you shortly at (919) 555-0140 to confirm a time to view 3320 Heritage Oaks Dr.",
+          "offsetSec": 188
+        }
+      ]
+    },
+    {
+      "id": "c_seed_09",
+      "voice": "friendly",
+      "minutesAgo": 3050,
+      "intent": "seller",
+      "steps": [
+        "intent",
+        "seller_address",
+        "seller_type",
+        "seller_timeline",
+        "seller_valuation",
+        "contact_name",
+        "contact_phone",
+        "contact_email"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_09",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Selling",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Great! 🙌 What’s the address (or town) of the home you’re selling?",
+          "offsetSec": 20
+        },
+        {
+          "role": "user",
+          "text": "77 Kildaire Woods Ct, Cary",
+          "offsetSec": 33
+        },
+        {
+          "role": "bot",
+          "text": "What kind of home is it?",
+          "offsetSec": 37
+        },
+        {
+          "role": "user",
+          "text": "Townhome",
+          "offsetSec": 45
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to sell? ⏳",
+          "offsetSec": 49
+        },
+        {
+          "role": "user",
+          "text": "3–6 months",
+          "offsetSec": 58
+        },
+        {
+          "role": "bot",
+          "text": "Have you had a valuation done yet?",
+          "offsetSec": 62
+        },
+        {
+          "role": "user",
+          "text": "Yes, recently",
+          "offsetSec": 71
+        },
+        {
+          "role": "bot",
+          "text": "Here’s what we’ve got listed in Cary right now 👀",
+          "offsetSec": 76
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 118 Maple Crest Ct, Cary ($389,000); 904 Laurel Bluff Dr, Cary ($575,000)]",
+          "offsetSec": 83
+        },
+        {
+          "role": "bot",
+          "text": "One of our agents can do a free valuation for you! What’s your name? 😊",
+          "offsetSec": 89
+        },
+        {
+          "role": "user",
+          "text": "Aisha Johnson",
+          "offsetSec": 98
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Aisha! What’s the best number to reach you? 📱",
+          "offsetSec": 103
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0163",
+          "offsetSec": 113
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 118
+        },
+        {
+          "role": "user",
+          "text": "aisha.j@example.com",
+          "offsetSec": 129
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Aisha! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 136
+        }
+      ]
+    },
+    {
+      "id": "c_seed_10",
+      "voice": "friendly",
+      "minutesAgo": 4200,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_10",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Apex",
+          "offsetSec": 26
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 32
+        },
+        {
+          "role": "user",
+          "text": "Are there good schools near the Apex homes?",
+          "offsetSec": 49
+        },
+        {
+          "role": "bot",
+          "text": "I don’t want to guess on that one 🙈 Want me to connect you with an agent who’ll know for sure?",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "Back to it! 👇",
+          "offsetSec": 60
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 66
+        },
+        {
+          "role": "user",
+          "text": "around 450k",
+          "offsetSec": 75
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 79
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 86
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 90
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 99
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 104
+        },
+        {
+          "role": "user",
+          "text": "Not sure",
+          "offsetSec": 112
+        },
+        {
+          "role": "bot",
+          "text": "Nice! Here are a few homes that fit 👇",
+          "offsetSec": 117
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 2715 Beaver Pond Ln, Apex ($495,000); 441 Salem Station Dr, Apex ($369,000)]",
+          "offsetSec": 124
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 130
+        },
+        {
+          "role": "user",
+          "text": "Luis Moreno",
+          "offsetSec": 139
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Luis! What’s the best number to reach you? 📱",
+          "offsetSec": 144
+        },
+        {
+          "role": "user",
+          "text": "(984) 555-0105",
+          "offsetSec": 154
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 159
+        },
+        {
+          "role": "user",
+          "text": "Skip",
+          "offsetSec": 166
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Luis! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 173
+        }
+      ]
+    },
+    {
+      "id": "c_seed_11",
+      "voice": "luxury",
+      "minutesAgo": 5600,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email",
+        "handoff"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_11",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Cary",
+          "offsetSec": 29
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 36
+        },
+        {
+          "role": "user",
+          "text": "What are the HOA fees for the Cary townhome?",
+          "offsetSec": 53
+        },
+        {
+          "role": "bot",
+          "text": "I would rather not guess on that one. Would you like me to connect you with an agent who can answer it properly?",
+          "offsetSec": 60
+        },
+        {
+          "role": "bot",
+          "text": "Now, to continue —",
+          "offsetSec": 64
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 71
+        },
+        {
+          "role": "user",
+          "text": "$500–750k",
+          "offsetSec": 79
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms would you require?",
+          "offsetSec": 83
+        },
+        {
+          "role": "user",
+          "text": "4+",
+          "offsetSec": 90
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move?",
+          "offsetSec": 94
+        },
+        {
+          "role": "user",
+          "text": "3–6 months",
+          "offsetSec": 103
+        },
+        {
+          "role": "bot",
+          "text": "Have you been pre-approved for a mortgage, or will you be purchasing with cash?",
+          "offsetSec": 109
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 122
+        },
+        {
+          "role": "bot",
+          "text": "Nothing matches every criterion at present, but these come closest:",
+          "offsetSec": 128
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 904 Laurel Bluff Dr, Cary ($575,000); 2108 Glenwood Ridge Ln, Raleigh ($689,000)]",
+          "offsetSec": 135
+        },
+        {
+          "role": "bot",
+          "text": "I can have an agent send you full details and arrange viewings. May I take your name?",
+          "offsetSec": 141
+        },
+        {
+          "role": "user",
+          "text": "Hannah Lee",
+          "offsetSec": 150
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Hannah. What is the best telephone number to reach you?",
+          "offsetSec": 156
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0119",
+          "offsetSec": 166
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 172
+        },
+        {
+          "role": "user",
+          "text": "hannah.lee@example.com",
+          "offsetSec": 184
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Hannah. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 193
+        },
+        {
+          "role": "user",
+          "text": "Can someone call me today?",
+          "offsetSec": 206
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Hannah. An agent will call you shortly at (919) 555-0119.",
+          "offsetSec": 212
+        }
+      ]
+    },
+    {
+      "id": "c_seed_12",
+      "voice": "luxury",
+      "minutesAgo": 7400,
+      "intent": "seller",
+      "steps": [
+        "intent",
+        "seller_address",
+        "seller_type",
+        "seller_timeline",
+        "seller_valuation",
+        "contact_name",
+        "contact_phone"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_12",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Selling",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Wonderful. What is the address — or at least the town — of the property you are looking to sell?",
+          "offsetSec": 24
+        },
+        {
+          "role": "user",
+          "text": "88 Hillsborough St, Unit 5, Raleigh",
+          "offsetSec": 39
+        },
+        {
+          "role": "bot",
+          "text": "And what type of property is it?",
+          "offsetSec": 43
+        },
+        {
+          "role": "user",
+          "text": "Condo",
+          "offsetSec": 50
+        },
+        {
+          "role": "bot",
+          "text": "When would you ideally like to sell?",
+          "offsetSec": 54
+        },
+        {
+          "role": "user",
+          "text": "6+ months",
+          "offsetSec": 62
+        },
+        {
+          "role": "bot",
+          "text": "Have you had a professional valuation recently?",
+          "offsetSec": 67
+        },
+        {
+          "role": "user",
+          "text": "Not yet",
+          "offsetSec": 75
+        },
+        {
+          "role": "bot",
+          "text": "For reference, here is what we are currently marketing in Raleigh:",
+          "offsetSec": 81
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 315 Fayette Park Way, Unit 4B, Raleigh ($289,000)]",
+          "offsetSec": 87
+        },
+        {
+          "role": "bot",
+          "text": "An agent can prepare a complimentary market valuation for you. May I take your name?",
+          "offsetSec": 93
+        },
+        {
+          "role": "user",
+          "text": "Robert Chen",
+          "offsetSec": 102
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Robert. What is the best telephone number to reach you?",
+          "offsetSec": 108
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0177",
+          "offsetSec": 118
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 124
+        },
+        {
+          "role": "user",
+          "text": "Skip",
+          "offsetSec": 131
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Robert. Your details are with our team, and an agent will be in touch shortly. In the meantime, I am happy to answer any questions.",
+          "offsetSec": 140
+        }
+      ]
+    },
+    {
+      "id": "c_seed_13",
+      "voice": "friendly",
+      "minutesAgo": 9100,
+      "intent": "unknown",
+      "steps": [
+        "handoff",
+        "contact_name",
+        "contact_phone"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_13",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "I’d like to talk to an agent.",
+          "offsetSec": 19
+        },
+        {
+          "role": "bot",
+          "text": "Of course! Let’s get you to a real person 🙋 What’s your name?",
+          "offsetSec": 24
+        },
+        {
+          "role": "user",
+          "text": "Olivia Martin",
+          "offsetSec": 33
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Olivia! What number should they call? 📞",
+          "offsetSec": 38
+        },
+        {
+          "role": "user",
+          "text": "919-555-0148",
+          "offsetSec": 47
+        },
+        {
+          "role": "bot",
+          "text": "Done! 📞 An agent will call you shortly at (919) 555-0148.",
+          "offsetSec": 52
+        }
+      ]
+    },
+    {
+      "id": "c_seed_14",
+      "voice": "friendly",
+      "minutesAgo": 11200,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name",
+        "contact_phone",
+        "contact_email",
+        "viewing"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_14",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 27
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 33
+        },
+        {
+          "role": "user",
+          "text": "Do you allow pets in the condos?",
+          "offsetSec": 47
+        },
+        {
+          "role": "bot",
+          "text": "I don’t want to guess on that one 🙈 Want me to connect you with an agent who’ll know for sure?",
+          "offsetSec": 54
+        },
+        {
+          "role": "bot",
+          "text": "Back to it! 👇",
+          "offsetSec": 58
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 64
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 72
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 76
+        },
+        {
+          "role": "user",
+          "text": "2+",
+          "offsetSec": 83
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 87
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 96
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 101
+        },
+        {
+          "role": "user",
+          "text": "Yes (pre-approved or cash)",
+          "offsetSec": 114
+        },
+        {
+          "role": "bot",
+          "text": "Nothing’s a perfect match right now, but these are close 👇",
+          "offsetSec": 119
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 620 Mill Village Way, Unit 312, Durham ($335,000); 1503 Hope Valley Trl, Durham ($459,000); 441 Salem Station Dr, Apex ($369,000)]",
+          "offsetSec": 128
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 134
+        },
+        {
+          "role": "user",
+          "text": "Kevin Patel",
+          "offsetSec": 143
+        },
+        {
+          "role": "bot",
+          "text": "Thanks Kevin! What’s the best number to reach you? 📱",
+          "offsetSec": 148
+        },
+        {
+          "role": "user",
+          "text": "(984) 555-0131",
+          "offsetSec": 158
+        },
+        {
+          "role": "bot",
+          "text": "And your email? (Totally optional — feel free to skip!)",
+          "offsetSec": 163
+        },
+        {
+          "role": "user",
+          "text": "kpatel@example.com",
+          "offsetSec": 174
+        },
+        {
+          "role": "bot",
+          "text": "You’re all set, Kevin! 🎉 An agent will reach out shortly. Any questions in the meantime?",
+          "offsetSec": 181
+        },
+        {
+          "role": "user",
+          "text": "I’d like to book a viewing of 620 Mill Village Way, Unit 312.",
+          "offsetSec": 202
+        },
+        {
+          "role": "bot",
+          "text": "You’re booked in! 🗓️ An agent will call you shortly at (984) 555-0131 to set a time for 620 Mill Village Way, Unit 312.",
+          "offsetSec": 210
+        }
+      ]
+    },
+    {
+      "id": "c_seed_15",
+      "voice": "luxury",
+      "minutesAgo": 16800,
+      "intent": "browser",
+      "steps": [
+        "intent",
+        "browse_area",
+        "browse_offer",
+        "contact_name",
+        "contact_phone",
+        "contact_email"
+      ],
+      "contactCaptured": true,
+      "leadId": "c_seed_15",
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Just browsing",
+          "offsetSec": 18
+        },
+        {
+          "role": "bot",
+          "text": "Of course — please take your time. Is there an area you would like to explore?",
+          "offsetSec": 24
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 32
+        },
+        {
+          "role": "bot",
+          "text": "Here are a few of our current highlights:",
+          "offsetSec": 37
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 2108 Glenwood Ridge Ln, Raleigh ($689,000); 315 Fayette Park Way, Unit 4B, Raleigh ($289,000)]",
+          "offsetSec": 44
+        },
+        {
+          "role": "bot",
+          "text": "Should you wish, an agent can send you new listings as they come to market.",
+          "offsetSec": 50
+        },
+        {
+          "role": "user",
+          "text": "Do you help with rentals?",
+          "offsetSec": 62
+        },
+        {
+          "role": "bot",
+          "text": "I would rather not guess on that one. Would you like me to connect you with an agent who can answer it properly?",
+          "offsetSec": 69
+        },
+        {
+          "role": "bot",
+          "text": "Now, to continue —",
+          "offsetSec": 73
+        },
+        {
+          "role": "bot",
+          "text": "Should you wish, an agent can send you new listings as they come to market.",
+          "offsetSec": 79
+        },
+        {
+          "role": "user",
+          "text": "Yes, send me listings",
+          "offsetSec": 90
+        },
+        {
+          "role": "bot",
+          "text": "Delighted to. May I take your name?",
+          "offsetSec": 94
+        },
+        {
+          "role": "user",
+          "text": "Emily Davis",
+          "offsetSec": 103
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Emily. What is the best telephone number to reach you?",
+          "offsetSec": 109
+        },
+        {
+          "role": "user",
+          "text": "(919) 555-0185",
+          "offsetSec": 119
+        },
+        {
+          "role": "bot",
+          "text": "And your email address? This is entirely optional — you may skip it.",
+          "offsetSec": 125
+        },
+        {
+          "role": "user",
+          "text": "emily.davis@example.com",
+          "offsetSec": 137
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Emily. We shall share new listings with you as they come to market.",
+          "offsetSec": 143
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a01",
+      "voice": "friendly",
+      "minutesAgo": 75,
+      "intent": "unknown",
+      "steps": [],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Is Wake Forest prone to flooding?",
+          "offsetSec": 20
+        },
+        {
+          "role": "bot",
+          "text": "I don’t want to guess on that one 🙈 Want me to connect you with an agent who’ll know for sure?",
+          "offsetSec": 27
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a02",
+      "voice": "luxury",
+      "minutesAgo": 820,
+      "intent": "unknown",
+      "steps": [],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a03",
+      "voice": "friendly",
+      "minutesAgo": 2900,
+      "intent": "unknown",
+      "steps": [],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "What are the HOA fees for the Cary townhome?",
+          "offsetSec": 23
+        },
+        {
+          "role": "bot",
+          "text": "I don’t want to guess on that one 🙈 Want me to connect you with an agent who’ll know for sure?",
+          "offsetSec": 30
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a04",
+      "voice": "friendly",
+      "minutesAgo": 8800,
+      "intent": "unknown",
+      "steps": [],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a05",
+      "voice": "friendly",
+      "minutesAgo": 130,
+      "intent": "buyer",
+      "steps": [
+        "intent"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a06",
+      "voice": "luxury",
+      "minutesAgo": 3700,
+      "intent": "buyer",
+      "steps": [
+        "intent"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a07",
+      "voice": "friendly",
+      "minutesAgo": 610,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 27
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 33
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a08",
+      "voice": "friendly",
+      "minutesAgo": 2050,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Durham",
+          "offsetSec": 27
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 33
+        },
+        {
+          "role": "user",
+          "text": "Are there good schools near the Apex homes?",
+          "offsetSec": 50
+        },
+        {
+          "role": "bot",
+          "text": "I don’t want to guess on that one 🙈 Want me to connect you with an agent who’ll know for sure?",
+          "offsetSec": 57
+        },
+        {
+          "role": "bot",
+          "text": "Back to it! 👇",
+          "offsetSec": 61
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 67
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a09",
+      "voice": "luxury",
+      "minutesAgo": 6900,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Cary",
+          "offsetSec": 29
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 36
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a10",
+      "voice": "friendly",
+      "minutesAgo": 1380,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Apex",
+          "offsetSec": 26
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 32
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 40
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 44
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 51
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 55
+        },
+        {
+          "role": "user",
+          "text": "3–6 months",
+          "offsetSec": 64
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 69
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a11",
+      "voice": "friendly",
+      "minutesAgo": 4800,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Awesome! 🏡 Which area are you looking in?",
+          "offsetSec": 19
+        },
+        {
+          "role": "user",
+          "text": "Cary",
+          "offsetSec": 26
+        },
+        {
+          "role": "bot",
+          "text": "What’s your budget looking like? 💰 Tap one or type something like “400k”.",
+          "offsetSec": 32
+        },
+        {
+          "role": "user",
+          "text": "$300–500k",
+          "offsetSec": 40
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms do you need? 🛏️",
+          "offsetSec": 44
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 51
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move? 📅",
+          "offsetSec": 55
+        },
+        {
+          "role": "user",
+          "text": "6+ months",
+          "offsetSec": 63
+        },
+        {
+          "role": "bot",
+          "text": "Are you pre-approved for a mortgage, or paying cash? 🏦",
+          "offsetSec": 68
+        },
+        {
+          "role": "user",
+          "text": "Not sure",
+          "offsetSec": 76
+        },
+        {
+          "role": "bot",
+          "text": "Nice! Here are a few homes that fit 👇",
+          "offsetSec": 81
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 118 Maple Crest Ct, Cary ($389,000); 441 Salem Station Dr, Apex ($369,000)]",
+          "offsetSec": 88
+        },
+        {
+          "role": "bot",
+          "text": "Want an agent to send details and set up viewings? What’s your name? 😊",
+          "offsetSec": 94
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a12",
+      "voice": "luxury",
+      "minutesAgo": 10100,
+      "intent": "buyer",
+      "steps": [
+        "intent",
+        "buyer_area",
+        "buyer_budget",
+        "buyer_beds",
+        "buyer_timeline",
+        "buyer_preapproved",
+        "listings_shown",
+        "contact_name"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Good afternoon, and welcome to Triangle Homes. I am the firm’s digital concierge. Are you looking to buy, to sell, or simply exploring today?",
+          "offsetSec": 9
+        },
+        {
+          "role": "user",
+          "text": "Buying",
+          "offsetSec": 17
+        },
+        {
+          "role": "bot",
+          "text": "Splendid. Which part of the Triangle interests you most?",
+          "offsetSec": 22
+        },
+        {
+          "role": "user",
+          "text": "Raleigh",
+          "offsetSec": 30
+        },
+        {
+          "role": "bot",
+          "text": "And what price range are you considering? You may choose an option or type a figure, such as 450k.",
+          "offsetSec": 37
+        },
+        {
+          "role": "user",
+          "text": "$500–750k",
+          "offsetSec": 45
+        },
+        {
+          "role": "bot",
+          "text": "How many bedrooms would you require?",
+          "offsetSec": 49
+        },
+        {
+          "role": "user",
+          "text": "3+",
+          "offsetSec": 56
+        },
+        {
+          "role": "bot",
+          "text": "When are you hoping to move?",
+          "offsetSec": 60
+        },
+        {
+          "role": "user",
+          "text": "0–3 months",
+          "offsetSec": 69
+        },
+        {
+          "role": "bot",
+          "text": "Have you been pre-approved for a mortgage, or will you be purchasing with cash?",
+          "offsetSec": 75
+        },
+        {
+          "role": "user",
+          "text": "No",
+          "offsetSec": 82
+        },
+        {
+          "role": "bot",
+          "text": "Thank you. Based on your criteria, these residences may be of interest:",
+          "offsetSec": 88
+        },
+        {
+          "role": "bot",
+          "text": "[Showed listings: 904 Laurel Bluff Dr, Cary ($575,000); 2108 Glenwood Ridge Ln, Raleigh ($689,000)]",
+          "offsetSec": 95
+        },
+        {
+          "role": "bot",
+          "text": "I can have an agent send you full details and arrange viewings. May I take your name?",
+          "offsetSec": 101
+        },
+        {
+          "role": "user",
+          "text": "Chris Walker",
+          "offsetSec": 110
+        },
+        {
+          "role": "bot",
+          "text": "Thank you, Chris. What is the best telephone number to reach you?",
+          "offsetSec": 116
+        },
+        {
+          "role": "user",
+          "text": "I’d rather not share my number yet",
+          "offsetSec": 131
+        },
+        {
+          "role": "bot",
+          "text": "Very good. Should anything else come to mind, I am here.",
+          "offsetSec": 136
+        }
+      ]
+    },
+    {
+      "id": "c_seed_a13",
+      "voice": "friendly",
+      "minutesAgo": 5200,
+      "intent": "seller",
+      "steps": [
+        "intent"
+      ],
+      "contactCaptured": false,
+      "leadId": null,
+      "lines": [
+        {
+          "role": "bot",
+          "text": "Hey there 👋 Welcome to Triangle Homes! Are you buying, selling, or just browsing?",
+          "offsetSec": 6
+        },
+        {
+          "role": "user",
+          "text": "Selling",
+          "offsetSec": 14
+        },
+        {
+          "role": "bot",
+          "text": "Great! 🙌 What’s the address (or town) of the home you’re selling?",
+          "offsetSec": 20
+        }
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "id": "c_seed_01",
+      "minutesAgo": 39,
+      "email": "maya.t@example.com",
+      "area": "Cary",
+      "budget": "$300–500k",
+      "beds": "3+",
+      "timeline": "0–3 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "118 Maple Crest Ct, Cary (th-103)",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Maya Thompson",
+      "phone": "(919) 555-0134",
+      "intent": "buyer",
+      "score": "HOT",
+      "summary": "Pre-approved buyer wants a 3+ bed home in Cary for $300–500k within 3 months; booked a viewing of 118 Maple Crest Ct."
+    },
+    {
+      "id": "c_seed_02",
+      "minutesAgo": 92,
+      "email": "d.okafor@example.com",
+      "area": "Raleigh",
+      "budget": "$500–750k",
+      "beds": "4+",
+      "timeline": "0–3 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "yes",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Daniel Okafor",
+      "phone": "(984) 555-0112",
+      "intent": "buyer",
+      "score": "HOT",
+      "summary": "Cash buyer seeking a 4+ bed Raleigh home at $500–750k within 3 months; interested in 2108 Glenwood Ridge Ln and asked for a call today."
+    },
+    {
+      "id": "c_seed_03",
+      "minutesAgo": 257,
+      "email": "priya.raman@example.com",
+      "area": "Apex",
+      "budget": "$300–500k",
+      "beds": "3+",
+      "timeline": "3–6 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Priya Raman",
+      "phone": "(919) 555-0187",
+      "intent": "buyer",
+      "score": "WARM",
+      "summary": "Pre-approved buyer looking in Apex, $300–500k, 3+ beds, planning to move in 3–6 months; asked how viewings work."
+    },
+    {
+      "id": "c_seed_04",
+      "minutesAgo": 407,
+      "email": "",
+      "area": "Durham",
+      "budget": "",
+      "beds": "",
+      "timeline": "0–3 months",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "yes",
+      "propertyAddress": "1820 Club Blvd, Durham",
+      "propertyType": "Single-family",
+      "hadValuation": "No, would like one",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Marcus Bell",
+      "phone": "(919) 555-0156",
+      "intent": "seller",
+      "score": "HOT",
+      "summary": "Selling a single-family home at 1820 Club Blvd, Durham within 3 months; wants a free valuation and requested an agent call."
+    },
+    {
+      "id": "c_seed_05",
+      "minutesAgo": 777,
+      "email": "",
+      "area": "Raleigh",
+      "budget": "Under $300k",
+      "beds": "1+",
+      "timeline": "0–3 months",
+      "preApproved": "no",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Sofia Alvarez",
+      "phone": "(919) 555-0171",
+      "intent": "buyer",
+      "score": "WARM",
+      "summary": "First-time buyer wants a Raleigh condo under $300k within 3 months but is not yet pre-approved; asked how to get pre-approved."
+    },
+    {
+      "id": "c_seed_06",
+      "minutesAgo": 1148,
+      "email": "ethan.brooks@example.com",
+      "area": "Wake Forest",
+      "budget": "",
+      "beds": "",
+      "timeline": "",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Ethan Brooks",
+      "phone": "(984) 555-0193",
+      "intent": "browser",
+      "score": "COLD",
+      "summary": "Browsing Wake Forest listings and opted in to new-listing updates; no timeline given."
+    },
+    {
+      "id": "c_seed_07",
+      "minutesAgo": 1617,
+      "email": "gracekim@example.com",
+      "area": "Durham",
+      "budget": "$300–500k",
+      "beds": "2+",
+      "timeline": "6+ months",
+      "preApproved": "not sure",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Grace Kim",
+      "phone": "(919) 555-0128",
+      "intent": "buyer",
+      "score": "COLD",
+      "summary": "Early-stage buyer exploring Durham at $300–500k with 2+ beds, 6+ months out and unsure about financing."
+    },
+    {
+      "id": "c_seed_08",
+      "minutesAgo": 2296,
+      "email": "jwhitfield@example.com",
+      "area": "Wake Forest",
+      "budget": "$750k+",
+      "beds": "4+",
+      "timeline": "0–3 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "3320 Heritage Oaks Dr, Wake Forest (th-109)",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "James Whitfield",
+      "phone": "(919) 555-0140",
+      "intent": "buyer",
+      "score": "HOT",
+      "summary": "Relocating executive, pre-approved, wants a 4+ bed Wake Forest home over $750k within 3 months; booked a viewing of 3320 Heritage Oaks Dr."
+    },
+    {
+      "id": "c_seed_09",
+      "minutesAgo": 3047,
+      "email": "aisha.j@example.com",
+      "area": "Cary",
+      "budget": "",
+      "beds": "",
+      "timeline": "3–6 months",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "77 Kildaire Woods Ct, Cary",
+      "propertyType": "Townhome",
+      "hadValuation": "Yes",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Aisha Johnson",
+      "phone": "(919) 555-0163",
+      "intent": "seller",
+      "score": "WARM",
+      "summary": "Plans to sell a Cary townhome (77 Kildaire Woods Ct) in 3–6 months; already has a recent valuation."
+    },
+    {
+      "id": "c_seed_10",
+      "minutesAgo": 4197,
+      "email": "",
+      "area": "Apex",
+      "budget": "Up to $450,000",
+      "beds": "3+",
+      "timeline": "0–3 months",
+      "preApproved": "not sure",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Luis Moreno",
+      "phone": "(984) 555-0105",
+      "intent": "buyer",
+      "score": "WARM",
+      "summary": "Buyer wants 3+ beds in Apex up to about $450k within 3 months, unsure about pre-approval; asked about schools (not in our FAQ)."
+    },
+    {
+      "id": "c_seed_11",
+      "minutesAgo": 5596,
+      "email": "hannah.lee@example.com",
+      "area": "Cary",
+      "budget": "$500–750k",
+      "beds": "4+",
+      "timeline": "3–6 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "yes",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Hannah Lee",
+      "phone": "(919) 555-0119",
+      "intent": "buyer",
+      "score": "WARM",
+      "summary": "Pre-approved buyer targeting 4+ bed homes in Cary at $500–750k in 3–6 months; asked about HOA fees and requested a call."
+    },
+    {
+      "id": "c_seed_12",
+      "minutesAgo": 7397,
+      "email": "",
+      "area": "Raleigh",
+      "budget": "",
+      "beds": "",
+      "timeline": "6+ months",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "88 Hillsborough St, Unit 5, Raleigh",
+      "propertyType": "Condo",
+      "hadValuation": "No",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Robert Chen",
+      "phone": "(919) 555-0177",
+      "intent": "seller",
+      "score": "COLD",
+      "summary": "Considering selling a downtown Raleigh condo in 6+ months; no valuation yet."
+    },
+    {
+      "id": "c_seed_13",
+      "minutesAgo": 9099,
+      "email": "",
+      "area": "",
+      "budget": "",
+      "beds": "",
+      "timeline": "",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "yes",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Olivia Martin",
+      "phone": "(919) 555-0148",
+      "intent": "unknown",
+      "score": "WARM",
+      "summary": "Asked for an agent straight away without answering qualifying questions; call back to qualify."
+    },
+    {
+      "id": "c_seed_14",
+      "minutesAgo": 11196,
+      "email": "kpatel@example.com",
+      "area": "Raleigh",
+      "budget": "$300–500k",
+      "beds": "2+",
+      "timeline": "0–3 months",
+      "preApproved": "yes",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "620 Mill Village Way, Unit 312, Durham (th-107)",
+      "voice": "friendly",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Kevin Patel",
+      "phone": "(984) 555-0131",
+      "intent": "buyer",
+      "score": "HOT",
+      "summary": "Pre-approved buyer, $300–500k, 2+ beds, moving within 3 months; no Raleigh match so booked a viewing of the Durham loft condo; asked about pets."
+    },
+    {
+      "id": "c_seed_15",
+      "minutesAgo": 16797,
+      "email": "emily.davis@example.com",
+      "area": "Raleigh",
+      "budget": "",
+      "beds": "",
+      "timeline": "",
+      "preApproved": "",
+      "source": "Website Chatbot",
+      "handoffRequested": "no",
+      "propertyAddress": "",
+      "propertyType": "",
+      "hadValuation": "",
+      "viewingRequest": "",
+      "voice": "luxury",
+      "delivery": {
+        "sheet": "seeded",
+        "crm": "seeded"
+      },
+      "name": "Emily Davis",
+      "phone": "(919) 555-0185",
+      "intent": "browser",
+      "score": "COLD",
+      "summary": "Browsing Raleigh listings and asked about rentals (not offered); opted in to new-listing updates."
+    }
+  ],
+  "unanswered": [
+    {
+      "id": "q_seed_1",
+      "question": "Are there good schools near the Apex homes?",
+      "minutesAgo": 4199,
+      "conversationId": "c_seed_10"
+    },
+    {
+      "id": "q_seed_2",
+      "question": "What are the HOA fees for the Cary townhome?",
+      "minutesAgo": 5599,
+      "conversationId": "c_seed_11"
+    },
+    {
+      "id": "q_seed_3",
+      "question": "Do you allow pets in the condos?",
+      "minutesAgo": 11199,
+      "conversationId": "c_seed_14"
+    },
+    {
+      "id": "q_seed_4",
+      "question": "Do you help with rentals?",
+      "minutesAgo": 16799,
+      "conversationId": "c_seed_15"
+    },
+    {
+      "id": "q_seed_5",
+      "question": "Is Wake Forest prone to flooding?",
+      "minutesAgo": 74,
+      "conversationId": "c_seed_a01"
+    },
+    {
+      "id": "q_seed_6",
+      "question": "What are the HOA fees for the Cary townhome?",
+      "minutesAgo": 2899,
+      "conversationId": "c_seed_a03"
+    },
+    {
+      "id": "q_seed_7",
+      "question": "Are there good schools near the Apex homes?",
+      "minutesAgo": 2049,
+      "conversationId": "c_seed_a08"
+    },
+    {
+      "id": "q_seed_8",
+      "question": "Is there a fee to cancel the buyer agreement?",
+      "minutesAgo": 3300,
+      "conversationId": "c_seed_09"
+    },
+    {
+      "id": "q_seed_9",
+      "question": "What's the property tax rate in Durham?",
+      "minutesAgo": 12500,
+      "conversationId": "c_seed_07"
+    },
+    {
+      "id": "q_seed_10",
+      "question": "Do you allow pets in the condos?",
+      "minutesAgo": 14000,
+      "conversationId": "c_seed_15"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+import { describe, expect, it, vi } from 'vitest';
+import { ChatEngine } from '../engine';
+import type { AnswerResult } from '../api';
+import type { LeadRecord } from '../../types';
+
+/** Engine with no delays, no storage and mocked network calls. */
+function setup(answer: Partial<AnswerResult> = {}, now = new Date('2026-12-08T15:00:00Z') /* Tue 10am ET */) {
+  const submitted: LeadRecord[] = [];
+  const ask = vi.fn(async () => ({ answer: 'We are open Mon–Sat 9–6.', listingIds: [], confident: true, wantsHuman: false, ...answer }));
+  const engine = new ChatEngine('friendly', {
+    typingDelay: () => 0,
+    persist: false,
+    now: () => now,
+    ask,
+    submit: async (lead) => {
+      submitted.push(lead);
+      return { summary: lead.summary, delivery: { sheet: 'sent', crm: 'skipped' } };
+    },
+  });
+  const lastBot = () => {
+    const bots = engine.getState().messages.filter((m) => m.role === 'bot' && m.kind !== 'listings');
+    return engine.messageText(bots[bots.length - 1]);
+  };
+  const botTexts = () =>
+    engine.getState().messages.filter((m) => m.role === 'bot').map((m) => engine.messageText(m)).join(' | ');
+  const click = (label: string) => {
+    const reply = engine.quickReplies().find((r) => r.label === label);
+    if (!reply) throw new Error(`No button "${label}" in [${engine.quickReplies().map((r) => r.label).join(', ')}]`);
+    return engine.choose(reply);
+  };
+  return { engine, submitted, ask, lastBot, botTexts, click };
+}
+
+describe('buyer qualification flow', () => {
+  it('qualifies a HOT buyer, shows listings and captures contact', async () => {
+    const { engine, submitted, click, lastBot } = setup();
+    await engine.start();
+    expect(lastBot()).toMatch(/Welcome to Triangle Homes/);
+    await click('Buying');
+    await click('Cary');
+    await engine.send('around 400'); // typed budget
+    expect(engine.getState().profile.budget).toBe('Up to $400,000');
+    await click('3+');
+    await click('0–3 months');
+    await click('Yes (pre-approved or cash)');
+    const listings = engine.getState().messages.filter((m) => m.kind === 'listings');
+    expect(listings.length).toBe(1);
+    await engine.send('Jordan Lee');
+    await engine.send('919 555 0142');
+    await click('Skip');
+    expect(engine.getState().step).toBe('done');
+    expect(submitted).toHaveLength(1);
+    expect(submitted[0]).toMatchObject({ name: 'Jordan Lee', phone: '(919) 555-0142', score: 'HOT', intent: 'buyer', area: 'Cary' });
+    expect(lastBot()).toMatch(/reach out shortly/);
+  });
+
+  it('answers a free-text question mid-flow, then returns to the same step', async () => {
+    const { engine, click, ask, lastBot } = setup();
+    await engine.start();
+    await click('Buying');
+    await click('Raleigh');
+    await engine.send('What are your office hours?');
+    expect(ask).toHaveBeenCalledOnce();
+    expect(engine.getState().step).toBe('buyer_budget');
+    expect(lastBot()).toMatch(/Back to it/);
+    expect(engine.quickReplies().map((r) => r.label)).toContain('$300–500k');
+  });
+
+  it('logs unanswered questions and offers a human', async () => {
+    const { engine, click } = setup({ answer: '', confident: false });
+    await engine.start();
+    await click('Buying');
+    await engine.send('Do you allow pets in the condos?');
+    expect(engine.quickReplies()[0].label).toBe('Talk to an agent');
+    expect(engine.getState().step).toBe('buyer_area');
+  });
+});
+
+describe('human handoff', () => {
+  it('captures name + phone before handing off, then offers to resume', async () => {
+    const { engine, submitted, click, lastBot, botTexts } = setup();
+    await engine.start();
+    await click('Buying');
+    await engine.send('can I talk to a real person');
+    expect(engine.getState().step).toBe('contact_name');
+    await engine.send('Sam Patel');
+    await engine.send('(984) 555-0177');
+    expect(botTexts()).toMatch(/call you shortly at \(984\) 555-0177/);
+    expect(lastBot()).toMatch(/keep going/);
+    expect(submitted.at(-1)?.handoffRequested).toBe('yes');
+    await click('Continue');
+    expect(engine.getState().step).toBe('buyer_area');
+  });
+
+  it('promises "first thing tomorrow" outside office hours', async () => {
+    const { engine, botTexts } = setup({}, new Date('2026-12-09T02:00:00Z')); // Tue 9pm ET
+    await engine.start();
+    await engine.talkToAgent();
+    await engine.send('Alex Kim');
+    await engine.send('9195550111');
+    expect(botTexts()).toMatch(/first thing tomorrow/);
+  });
+
+  it('does not hand off for "buyer agent fees" questions', async () => {
+    const { engine, ask } = setup();
+    await engine.start();
+    await engine.send('What are your buyer agent fees?');
+    expect(ask).toHaveBeenCalledOnce();
+    expect(engine.getState().step).toBe('intent');
+  });
+});
+
+describe('seller and viewing flows', () => {
+  it('scores a seller listing within 3 months as HOT', async () => {
+    const { engine, submitted, click } = setup();
+    await engine.start();
+    await click('Selling');
+    await engine.send('12 Oak Street, Apex');
+    await click('Townhome');
+    await click('0–3 months');
+    await click('No — I’d like one');
+    await engine.send('Pat Rivera');
+    await engine.send('919-555-0100');
+    await engine.send('pat@example.com');
+    expect(submitted.at(-1)).toMatchObject({ intent: 'seller', score: 'HOT', area: 'Apex', email: 'pat@example.com' });
+  });
+
+  it('books a viewing from a listing card', async () => {
+    const { engine, submitted, lastBot } = setup();
+    await engine.bookViewing('th-103');
+    expect(lastBot()).toMatch(/118 Maple Crest Ct/);
+    await engine.send('Chris Doe');
+    await engine.send('919-555-0123');
+    expect(submitted.at(-1)?.viewingRequest).toMatch(/118 Maple Crest Ct/);
+    expect(submitted.at(-1)?.score).toBe('WARM');
+  });
+
+  it('redacts sensitive data and re-asks', async () => {
+    const { engine, click } = setup();
+    await engine.start();
+    await click('Buying');
+    await engine.send('my ssn is 123-45-6789');
+    const userMsgs = engine.getState().messages.filter((m) => m.role === 'user');
+    expect(engine.messageText(userMsgs.at(-1)!)).not.toMatch(/6789/);
+    expect(engine.getState().step).toBe('buyer_area');
+  });
+});

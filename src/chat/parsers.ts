@@ -1,0 +1,222 @@
+/**
+ * Deterministic parsers for typed answers. The flow tries these first so a
+ * visitor can type "400k" instead of tapping a button; anything they can't
+ * parse is treated as a free-text question for the LLM.
+ */
+import type { BudgetBucket, PreApproval, PropertyType, Timeline } from '../types';
+import { AREAS } from './knowledge';
+
+export type Parsed<T> = { ok: true; value: T } | { ok: false };
+const fail = { ok: false } as const;
+const ok = <T,>(value: T): Parsed<T> => ({ ok: true, value });
+
+const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Heuristic: does this message read like a question rather than an answer? */
+export function looksLikeQuestion(text: string): boolean {
+  const t = norm(text);
+  if (t.includes('?')) return true;
+  return /^(what|whats|what's|where|when|which|who|why|how|do|does|did|can|could|is|are|will|would|should|any|tell me|show me|i want to know|i'd like to know)\b/.test(
+    t,
+  );
+}
+
+export const wordCount = (text: string) => norm(text).split(' ').filter(Boolean).length;
+
+// ─── Intent ───────────────────────────────────────────────────────────────
+export function parseIntent(text: string): Parsed<'buyer' | 'seller' | 'browser'> {
+  const t = norm(text);
+  if (/\b(sell|selling|list my|listing my)\b/.test(t)) return ok('seller');
+  if (/\b(buy|buying|purchase|purchasing|looking for a (home|house|condo|townhome))\b/.test(t)) return ok('buyer');
+  if (/\b(brows|just looking|looking around|curious|research)/.test(t)) return ok('browser');
+  return fail;
+}
+
+// ─── Area ─────────────────────────────────────────────────────────────────
+/** Returns one of the served areas if the text mentions it. */
+export function findArea(text: string): string | null {
+  const t = norm(text);
+  for (const area of AREAS) {
+    if (t.includes(area.toLowerCase())) return area;
+  }
+  if (/\bwake\s?forrest\b/.test(t)) return 'Wake Forest'; // common misspelling
+  return null;
+}
+
+// ─── Budget ───────────────────────────────────────────────────────────────
+export interface BudgetValue {
+  label: string; // shown in the lead record
+  bucket: BudgetBucket;
+  min: number;
+  max: number; // Infinity for the top bucket
+}
+
+const BUCKETS: { bucket: BudgetBucket; min: number; max: number }[] = [
+  { bucket: 'Under $300k', min: 0, max: 300_000 },
+  { bucket: '$300–500k', min: 300_000, max: 500_000 },
+  { bucket: '$500–750k', min: 500_000, max: 750_000 },
+  { bucket: '$750k+', min: 750_000, max: Number.POSITIVE_INFINITY },
+];
+
+export function bucketFor(amount: number): BudgetBucket {
+  if (amount < 300_000) return 'Under $300k';
+  if (amount <= 500_000) return '$300–500k';
+  if (amount <= 750_000) return '$500–750k';
+  return '$750k+';
+}
+
+export function budgetFromBucket(bucket: BudgetBucket): BudgetValue {
+  const b = BUCKETS.find((x) => x.bucket === bucket)!;
+  return { label: bucket, bucket, min: b.min, max: b.max };
+}
+
+/**
+ * Pulls dollar amounts out of free text. Understands "400k", "$400,000",
+ * "around 400" (assumed thousands), "1.2m", "350-450k".
+ */
+export function extractAmounts(text: string): number[] {
+  const t = norm(text).replace(/,/g, '');
+  const amounts: number[] = [];
+  const re = /\$?\s*(\d+(?:\.\d+)?)\s*(k|m|mil|million|thousand|grand)?\b/g;
+  // A trailing unit applies to a preceding bare number in a range: "350-450k".
+  const rangeUnit = /(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*\$?\s*\d+(?:\.\d+)?\s*(k|m)\b/.exec(t)?.[2];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(t))) {
+    let n = parseFloat(m[1]);
+    const unit = m[2] ?? (rangeUnit && amounts.length === 0 ? rangeUnit : undefined);
+    if (unit === 'k' || unit === 'thousand' || unit === 'grand') n *= 1_000;
+    else if (unit === 'm' || unit === 'mil' || unit === 'million') n *= 1_000_000;
+    else if (n >= 50 && n < 10_000) n *= 1_000; // "around 400" → $400k
+    else if (n < 50) continue; // beds, months etc. — not a price
+    if (n >= 50_000 && n <= 20_000_000) amounts.push(Math.round(n));
+  }
+  return amounts;
+}
+
+export function parseBudget(text: string): Parsed<BudgetValue> {
+  const t = norm(text);
+  // Exact bucket labels (also what the buttons send).
+  const exact = BUCKETS.find((b) => norm(b.bucket) === t);
+  if (exact) return ok(budgetFromBucket(exact.bucket));
+
+  const amounts = extractAmounts(t);
+  if (amounts.length === 0) return fail;
+
+  const isRange = amounts.length >= 2;
+  const max = Math.max(...amounts);
+  const min = isRange ? Math.min(...amounts) : 0;
+  const above = /\b(over|above|more than|at least|min(imum)?|from|starting)\b/.test(t) && !isRange;
+  const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  if (above) {
+    return ok({ label: `${fmt(max)}+`, bucket: bucketFor(max), min: max, max: Number.POSITIVE_INFINITY });
+  }
+  return ok({
+    label: isRange ? `${fmt(min)}–${fmt(max)}` : `Up to ${fmt(max)}`,
+    bucket: bucketFor(max),
+    // For a single "around X" figure, look at homes roughly 60–105% of it.
+    min: isRange ? min : Math.round(max * 0.6),
+    max: isRange ? max : Math.round(max * 1.05),
+  });
+}
+
+// ─── Bedrooms ─────────────────────────────────────────────────────────────
+const NUMBER_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, studio: 0 };
+
+export function parseBeds(text: string): Parsed<number> {
+  const t = norm(text);
+  const word = Object.keys(NUMBER_WORDS).find((w) => new RegExp(`\\b${w}\\b`).test(t));
+  if (word) return ok(NUMBER_WORDS[word]);
+  const m = /(\d+)\s*\+?\s*(bed|bd|br|bedroom|bedrooms)?/.exec(t);
+  if (!m) return fail;
+  const n = parseInt(m[1], 10);
+  if (n > 10) return fail; // that's probably a price, not bedrooms
+  return ok(n);
+}
+
+/** Finds an explicit bedroom count in a question ("3-bed", "three bedroom"). */
+export function findBedsInQuestion(text: string): number | null {
+  const t = norm(text);
+  const m = /(\d+|one|two|three|four|five)\s*[- ]?\s*(bed|bd|br|bedroom)/.exec(t);
+  if (!m) return null;
+  return /\d/.test(m[1]) ? parseInt(m[1], 10) : NUMBER_WORDS[m[1]];
+}
+
+// ─── Timeline ─────────────────────────────────────────────────────────────
+export function parseTimeline(text: string): Parsed<Timeline> {
+  const t = norm(text);
+  if (t === '0–3 months' || t === '0-3 months') return ok('0-3 months');
+  if (t === '3–6 months' || t === '3-6 months') return ok('3-6 months');
+  if (t === '6+ months') return ok('6+ months');
+  if (/\b(asap|now|immediately|right away|soon|this month|next month|few weeks|couple (of )?weeks)\b/.test(t)) return ok('0-3 months');
+  if (/\b(next year|no rush|not sure|someday|eventually|a while|later|just exploring)\b/.test(t)) return ok('6+ months');
+  const m = /(\d+)\s*(week|wk|month|mo|year|yr)/.exec(t);
+  if (m) {
+    const n = parseInt(m[1], 10);
+    const unit = m[2];
+    const months = unit.startsWith('w') ? n / 4 : unit.startsWith('y') ? n * 12 : n;
+    if (months <= 3) return ok('0-3 months');
+    if (months <= 6) return ok('3-6 months');
+    return ok('6+ months');
+  }
+  return fail;
+}
+
+// ─── Yes / no style answers ──────────────────────────────────────────────
+export function parsePreApproval(text: string): Parsed<PreApproval> {
+  const t = norm(text);
+  if (/\b(not sure|unsure|don'?t know|idk|maybe|no idea)\b/.test(t)) return ok('not sure');
+  // Check negatives first so "not pre-approved" isn't read as a yes.
+  if (/\b(no|nope|not yet|nah|haven'?t|have not|not (been |yet )?(pre-?)?approved)\b/.test(t)) return ok('no');
+  if (/\b(yes|yep|yeah|yup|cash|pre-?approved|approved|have a letter)\b/.test(t)) return ok('yes');
+  return fail;
+}
+
+export function parseYesNo(text: string): Parsed<'yes' | 'no'> {
+  const t = norm(text);
+  if (/\b(no|nope|not yet|haven'?t|nah|never)\b/.test(t)) return ok('no');
+  if (/\b(yes|yep|yeah|yup|sure|did|have|recently)\b/.test(t)) return ok('yes');
+  return fail;
+}
+
+export function parsePropertyType(text: string): Parsed<PropertyType | 'other'> {
+  const t = norm(text);
+  if (/\b(condo|apartment|flat)\b/.test(t)) return ok('condo');
+  if (/\b(town ?home|town ?house|row ?house)\b/.test(t)) return ok('townhome');
+  if (/\b(single[- ]?family|house|detached|ranch|colonial)\b/.test(t)) return ok('single-family');
+  if (/\b(other|land|lot|duplex|mobile|multi)/.test(t)) return ok('other');
+  return fail;
+}
+
+// ─── Contact details ─────────────────────────────────────────────────────
+/** Accepts 1–4 words of letters, apostrophes, hyphens and periods. */
+export function parseName(text: string): Parsed<string> {
+  let t = text.trim().replace(/\s+/g, ' ');
+  t = t.replace(/^(hi|hello|hey)[,!.]?\s+/i, '').replace(/^(my name is|my name's|i'm|i am|it's|this is|call me)\s+/i, '');
+  t = t.replace(/[.!]+$/, '');
+  if (looksLikeQuestion(text) || /\d|@/.test(t)) return fail;
+  const words = t.split(' ');
+  if (words.length < 1 || words.length > 4 || t.length < 2 || t.length > 60) return fail;
+  if (!/^[\p{L}][\p{L}'’.\- ]*$/u.test(t)) return fail;
+  if (/^(no|yes|skip|none|n\/a|nope|ok|okay|sure|thanks|thank you|hi|hello|hey|buying|selling)$/i.test(t)) return fail;
+  // Title-case each word for the CRM ("jordan lee" → "Jordan Lee").
+  return ok(words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+}
+
+/** US phone numbers: 10 digits, or 11 starting with 1. Returns "(919) 555-0142". */
+export function parsePhone(text: string): Parsed<string> {
+  const digits = text.replace(/\D/g, '');
+  const ten = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+  if (ten.length !== 10) return fail;
+  // NANP: area code and exchange can't start with 0 or 1.
+  if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(ten)) return fail;
+  return ok(`(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}`);
+}
+
+export function parseEmail(text: string): Parsed<string> {
+  const t = text.trim().toLowerCase();
+  if (t.length > 254) return fail;
+  return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(t) ? ok(t) : fail;
+}
+
+export const isSkip = (text: string) => /^(skip|no( thanks)?|none|n\/a|prefer not|no email|pass)\b/i.test(text.trim());
