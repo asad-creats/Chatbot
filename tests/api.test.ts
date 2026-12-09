@@ -42,7 +42,7 @@ const post = (body: unknown) =>
 describe('GET /api/chat', () => {
   it('reports configured integrations without leaking keys', async () => {
     const body = await GET().json();
-    expect(body).toMatchObject({ llm: true, provider: 'groq', model: 'llama-3.3-70b-versatile', sheet: true, crm: true });
+    expect(body).toMatchObject({ llm: true, provider: 'groq', model: 'openai/gpt-oss-120b', sheet: true, crm: true });
     expect(JSON.stringify(body)).not.toContain('test-key');
   });
 });
@@ -58,7 +58,8 @@ describe('answer action', () => {
     const res = await post({ action: 'answer', question: 'Do you have 3-bed homes under $400k in Cary?', voice: 'friendly' });
     expect(res).toMatchObject({ confident: true, listingIds: ['th-103'] });
     const sent = JSON.parse(calls[0].init.body as string);
-    expect(sent.model).toBe('llama-3.3-70b-versatile');
+    expect(sent.model).toBe('openai/gpt-oss-120b');
+    expect(sent.reasoning_effort).toBe('low');
     expect(sent.response_format).toEqual({ type: 'json_object' });
     expect(sent.messages[0].content).toContain('FRIENDLY voice');
   });

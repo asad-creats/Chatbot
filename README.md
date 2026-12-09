@@ -2,7 +2,7 @@
 
 A portfolio demo built for a **Chatbot & AI Agent Developer** role: a real estate agency website (fictional *Triangle Homes*, Raleigh NC) with a hybrid chatbot that qualifies leads, answers questions **only** from the agency's own data, hands off to a human, pushes leads to a Google Sheet / Follow Up Boss, and feeds an admin dashboard used to test and refine the bot.
 
-> React + Vite + TypeScript + Tailwind · one Vercel serverless function · Groq (`llama-3.3-70b-versatile`) · Google Apps Script · Follow Up Boss
+> React + Vite + TypeScript + Tailwind · one Vercel serverless function · Groq (`openai/gpt-oss-120b`) · Google Apps Script · Follow Up Boss
 
 | | |
 |---|---|
@@ -145,7 +145,7 @@ All are **server-side only** (never prefix them with `VITE_`).
 |---|---|---|
 | `GROQ_API_KEY` | for AI answers | Groq API key. Without it the bot answers offline from the JSON data. |
 | `LLM_PROVIDER` | no | `groq` (default) or `openai`. |
-| `LLM_MODEL` | no | Override the model (default `llama-3.3-70b-versatile`). |
+| `LLM_MODEL` | no | Override the model (default `openai/gpt-oss-120b`; Groq retired Llama 3.3 70B in Aug 2026). |
 | `LLM_BASE_URL`, `OPENAI_API_KEY` | no | Point at any OpenAI-compatible API (OpenAI, OpenRouter, Together, Ollama…). |
 | `SHEET_WEBHOOK_URL` | for Sheets | The Apps Script web app URL (ends in `/exec`). |
 | `SHEET_WEBHOOK_SECRET` | no | Shared secret; must match the script's `WEBHOOK_SECRET` property. |

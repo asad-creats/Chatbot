@@ -31,11 +31,12 @@ interface ProviderPreset {
 }
 
 const PRESETS: Record<string, ProviderPreset> = {
-  groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', keyEnv: 'GROQ_API_KEY' },
+  groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', keyEnv: 'GROQ_API_KEY' },
   openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', keyEnv: 'OPENAI_API_KEY' },
 };
 
 function openAICompatible(name: string, baseUrl: string, apiKey: string, model: string): LLMProvider {
+  const reasoning = /gpt-oss|qwen3|^o\d/i.test(model);
   return {
     name,
     model,
@@ -47,7 +48,10 @@ function openAICompatible(name: string, baseUrl: string, apiKey: string, model: 
           model,
           messages,
           temperature,
-          max_tokens: maxTokens,
+          // Reasoning models (gpt-oss) spend part of max_tokens thinking before
+          // they answer: keep the thinking short and leave room for the reply.
+          max_tokens: reasoning ? maxTokens + 1200 : maxTokens,
+          ...(reasoning ? { reasoning_effort: 'low' } : {}),
           ...(json ? { response_format: { type: 'json_object' } } : {}),
         }),
         signal: AbortSignal.timeout(20_000),
