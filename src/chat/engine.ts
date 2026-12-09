@@ -12,11 +12,15 @@
  * and every side effect is injectable, which keeps it unit-testable.
  */
 import type { ConversationRecord, LeadProfile, TranscriptLine, Voice } from '../types';
-import { renderParts, type TemplateRef } from './templates';
+import { renderParts, TEMPLATES, type TemplateKey, type TemplateRef } from './templates';
 import { AREAS, getListing, formatPrice, LISTINGS } from './knowledge';
 import {
   findArea,
+  findBedsInQuestion,
+  findNearbyTown,
   isSkip,
+  smallTalk,
+  type SmallTalk,
   looksLikePlaceName,
   readsLikeSentence,
   looksLikeQuestion,
@@ -108,6 +112,7 @@ export interface EngineDeps {
 // ─── Static options ─────────────────────────────────────────────────────
 
 const opts = (...labels: string[]): QuickReply[] => labels.map((l) => ({ label: l, value: l }));
+const uniqueReplies = (replies: QuickReply[]) => replies.filter((r, i) => replies.findIndex((x) => x.value === r.value) === i);
 
 export const AGENT_REPLY: QuickReply = { label: 'Talk to an agent', value: '__agent__' };
 const RESTART_REPLY: QuickReply = { label: 'Start over', value: '__restart__' };
@@ -341,9 +346,9 @@ export class ChatEngine {
     const s = this.state;
     if (s.typing || s.busy) return [];
     if (s.step === 'done') {
-      return [...s.extraReplies, ...(s.profile.handoffRequested ? [] : [AGENT_REPLY]), RESTART_REPLY];
+      return uniqueReplies([...s.extraReplies, ...(s.profile.handoffRequested ? [] : [AGENT_REPLY]), RESTART_REPLY]);
     }
-    return [...s.extraReplies, ...(OPTIONS[s.step] ?? [])];
+    return uniqueReplies([...s.extraReplies, ...(OPTIONS[s.step] ?? [])]);
   }
 
   /** Rendered transcript (used for storage, the CRM and the LLM history). */
@@ -376,7 +381,10 @@ export class ChatEngine {
     if (!fromButton && wantsHuman(input)) return this.startHandoff();
 
     const step = this.state.step;
-    if (step === 'done') return this.answerQuestion(input);
+    if (step === 'done') {
+      const small = fromButton ? null : smallTalk(input);
+      return small ? this.replySmallTalk(small) : this.answerQuestion(input);
+    }
 
     // Typed text that reads like a question → LLM, then back to the flow.
     const isQuestion =
@@ -389,19 +397,44 @@ export class ChatEngine {
     const handled = await this.applyAnswer(step, input, fromButton);
     if (handled) return;
 
-    // Not a valid answer: long free text is probably a statement/question for the LLM.
+    // "hi", "thanks", "ok"… get a scripted reply, then the question again.
+    const small = smallTalk(input);
+    if (small) return this.replySmallTalk(small);
+
     // Not an answer: a statement ("my mom is sick") or long free text goes to the
     // answerer, which replies and then returns to the question.
     if (wordCount(input) > 5 || readsLikeSentence(input)) return this.answerQuestion(input);
-    await this.say([{ key: this.invalidKeyFor(step) }]);
-    await this.reprompt(false);
+    // These error messages already ask again ("Could you send a 10-digit
+    // number…?"); only the generic "didn't catch that" needs the question repeated.
+    const invalidKey = this.invalidKeyFor(step);
+    await this.say([{ key: invalidKey }]);
+    if (invalidKey === 'didnt_catch') await this.reprompt(false);
   }
 
   private invalidKeyFor(step: StepId) {
     if (step === 'contact_name') return 'name_invalid' as const;
     if (step === 'contact_phone') return 'phone_invalid' as const;
     if (step === 'contact_email') return 'email_invalid' as const;
+    if (step === 'buyer_area') return 'area_invalid' as const;
+    if (step === 'browse_area') return 'browse_area_invalid' as const;
     return 'didnt_catch' as const;
+  }
+
+  private async replySmallTalk(kind: SmallTalk) {
+    const done = this.state.step === 'done';
+    if (kind === 'hello') {
+      await this.say([{ key: done ? 'small_hello_done' : 'small_hello' }]);
+      if (!done) await this.reprompt(false);
+    } else if (kind === 'thanks') {
+      await this.say([{ key: 'small_thanks' }]);
+      if (!done) await this.reprompt(false);
+    } else if (kind === 'bye') {
+      await this.say([{ key: 'small_bye' }]);
+    } else if (done) {
+      await this.say([{ key: 'all_set' }]);
+    } else {
+      await this.reprompt(false);
+    }
   }
 
   /**
@@ -422,8 +455,13 @@ export class ChatEngine {
         if (!intent) return false;
         this.setProfile({ intent });
         this.markAnswered('intent');
-        const next: StepId = intent === 'buyer' ? 'buyer_area' : intent === 'seller' ? 'seller_address' : 'browse_area';
-        await this.goTo(next);
+        if (intent === 'buyer') {
+          // "I want to buy a 3 bed in Cary under 400k" answers several questions at once.
+          if (!fromButton) this.prefillBuyer(input);
+          await this.advanceBuyer();
+          return true;
+        }
+        await this.goTo(intent === 'seller' ? 'seller_address' : 'browse_area');
         return true;
       }
 
@@ -434,20 +472,24 @@ export class ChatEngine {
           return true;
         }
         const served = findArea(input);
+        const nearby = served ? null : findNearbyTown(input);
         if (served) {
           this.setProfile({ area: served });
         } else if (NOT_SURE.test(input) || /anywhere/i.test(input)) {
           this.setProfile({ area: '' });
-        } else if (looksLikePlaceName(input)) {
-          // A town we don't cover — accept it, but be upfront.
-          const area = input.replace(/\b\w/g, (c) => c.toUpperCase());
+        } else if (nearby || (step === 'area_other' && looksLikePlaceName(input))) {
+          // A town we don't cover — accept it, but be upfront. Unknown words at the
+          // main question ("two", "cheap") aren't taken as a town; "Other" is the way
+          // to type any town.
+          const area = nearby ?? input.trim().replace(/\b\p{L}/gu, (c) => c.toUpperCase());
           this.setProfile({ area });
           await this.say([{ key: 'area_outside', vars: { area } }]);
         } else {
           return false;
         }
         this.markAnswered('buyer_area');
-        await this.goTo('buyer_budget');
+        if (!fromButton) this.prefillBuyer(input);
+        await this.advanceBuyer();
         return true;
       }
 
@@ -464,7 +506,8 @@ export class ChatEngine {
           });
         }
         this.markAnswered('buyer_budget');
-        await this.goTo('buyer_beds');
+        if (!fromButton) this.prefillBuyer(input);
+        await this.advanceBuyer();
         return true;
       }
 
@@ -476,7 +519,8 @@ export class ChatEngine {
           this.setProfile({ beds: b.value });
         }
         this.markAnswered('buyer_beds');
-        await this.goTo('buyer_timeline');
+        if (!fromButton) this.prefillBuyer(input);
+        await this.advanceBuyer();
         return true;
       }
 
@@ -486,7 +530,12 @@ export class ChatEngine {
         if (!t.ok) return false;
         this.setProfile({ timeline: t.value });
         this.markAnswered(step);
-        await this.goTo(step === 'buyer_timeline' ? 'buyer_preapproved' : 'seller_valuation');
+        if (step === 'seller_timeline') {
+          await this.goTo('seller_valuation');
+          return true;
+        }
+        if (!fromButton) this.prefillBuyer(input);
+        await this.advanceBuyer();
         return true;
       }
 
@@ -495,8 +544,7 @@ export class ChatEngine {
         if (!a.ok) return false;
         this.setProfile({ preApproved: a.value });
         this.markAnswered('buyer_preapproved');
-        await this.showBuyerMatches();
-        await this.startContact('qualify');
+        await this.advanceBuyer();
         return true;
       }
 
@@ -662,9 +710,71 @@ export class ChatEngine {
         return [{ key: 'resume_offer' }];
       case 'done':
         return [];
-      default:
-        return [{ key: step }];
+      default: {
+        // Second time round, drop the "Awesome!"-style opener.
+        const again = `${step}_again`;
+        return [{ key: isReprompt && again in TEMPLATES ? (again as TemplateKey) : step }];
+      }
     }
+  }
+
+  private isAnswered(step: string) {
+    return this.state.answered.includes(step);
+  }
+
+  /**
+   * Picks up details the visitor gave before we asked ("3 bed in Cary under
+   * 400k, pre-approved") so we don't ask for them again.
+   */
+  private prefillBuyer(text: string) {
+    if (!this.isAnswered('buyer_area')) {
+      const area = findArea(text);
+      if (area) {
+        this.setProfile({ area });
+        this.markAnswered('buyer_area');
+      }
+    }
+    if (!this.isAnswered('buyer_budget') && /\$|\d\s*(k|m|mil|million)\b|\b(budget|under|below|max|up to|around|between)\b/i.test(text)) {
+      const b = parseBudget(text);
+      if (b.ok) {
+        this.setProfile({
+          budget: b.value.label,
+          budgetMin: b.value.min,
+          budgetMax: Number.isFinite(b.value.max) ? b.value.max : null,
+        });
+        this.markAnswered('buyer_budget');
+      }
+    }
+    if (!this.isAnswered('buyer_beds')) {
+      const beds = findBedsInQuestion(text);
+      if (beds) {
+        this.setProfile({ beds });
+        this.markAnswered('buyer_beds');
+      }
+    }
+    if (!this.isAnswered('buyer_timeline') && /\b(asap|soon|immediately|right away|months?|weeks?|years?|spring|summer|fall|autumn|winter)\b/i.test(text)) {
+      const t = parseTimeline(text);
+      if (t.ok) {
+        this.setProfile({ timeline: t.value });
+        this.markAnswered('buyer_timeline');
+      }
+    }
+    if (!this.isAnswered('buyer_preapproved') && /pre-?approved|\bcash\b/i.test(text)) {
+      const a = parsePreApproval(text);
+      if (a.ok) {
+        this.setProfile({ preApproved: a.value });
+        this.markAnswered('buyer_preapproved');
+      }
+    }
+  }
+
+  /** Asks the first buyer question not answered yet, or shows matches when all are. */
+  private async advanceBuyer() {
+    const order: StepId[] = ['buyer_area', 'buyer_budget', 'buyer_beds', 'buyer_timeline', 'buyer_preapproved'];
+    const next = order.find((s) => !this.isAnswered(s));
+    if (next) return this.goTo(next);
+    await this.showBuyerMatches();
+    await this.startContact('qualify');
   }
 
   private async showBuyerMatches() {

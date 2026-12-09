@@ -92,7 +92,7 @@ async function answer(body: Record<string, unknown>): Promise<Response> {
       [{ role: 'system', content: systemPrompt(voice, profile, nowLabel) }, ...history, { role: 'user', content: question }],
       { json: true, maxTokens: 350, temperature: 0.2 },
     );
-    const parsed = JSON.parse(raw) as Partial<{ answer: string; listingIds: string[]; confident: boolean; wantsHuman: boolean }>;
+    const parsed = parseModelReply(raw);
     let text = typeof parsed.answer === 'string' ? parsed.answer.trim().slice(0, 900) : '';
     let confident = parsed.confident !== false && Boolean(text);
     const listingIds = Array.isArray(parsed.listingIds) ? parsed.listingIds.filter((id) => LISTING_IDS.has(id)).slice(0, 3) : [];
@@ -109,6 +109,27 @@ async function answer(body: Record<string, unknown>): Promise<Response> {
     console.error('[answer] LLM call failed', err);
     return json({ error: 'LLM_ERROR' }, 502);
   }
+}
+
+type ModelReply = Partial<{ answer: string; listingIds: string[]; confident: boolean; wantsHuman: boolean }>;
+
+/**
+ * Models occasionally wrap the JSON in prose or skip it entirely ("I'm sorry to
+ * hear that."). Accept the JSON object if there is one; otherwise use plain
+ * text as the answer, trusted only when it states no facts (no digits).
+ */
+export function parseModelReply(raw: string): ModelReply {
+  const text = raw.trim();
+  for (const candidate of [text, text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)]) {
+    try {
+      const obj = JSON.parse(candidate) as unknown;
+      if (obj && typeof obj === 'object') return obj as ModelReply;
+    } catch {
+      /* try the next form */
+    }
+  }
+  if (!text || text.startsWith('{')) return {};
+  return { answer: text, listingIds: [], confident: !/\d/.test(text), wantsHuman: false };
 }
 
 // ── Lead capture ─────────────────────────────────────────────────────────

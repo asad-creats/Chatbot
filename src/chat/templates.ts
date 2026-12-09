@@ -223,6 +223,45 @@ export const TEMPLATES = {
     luxury: 'My apologies — I am unable to answer that just now. Would you like me to connect you with an agent?',
     friendly: 'Oops, I couldn’t answer that one right now 😅 Want me to connect you with an agent?',
   },
+  // ── Re-asking a question (no "Awesome!" opener the second time) ─────────
+  buyer_area_again: {
+    luxury: 'Which part of the Triangle interests you most?',
+    friendly: 'Which area are you looking in? 🏡',
+  },
+  seller_address_again: {
+    luxury: 'What is the address, or the town, of the home you are selling?',
+    friendly: 'What’s the address (or town) of the home you’re selling?',
+  },
+  browse_area_again: {
+    luxury: 'Is there an area you would like to explore?',
+    friendly: 'Any area you’re curious about?',
+  },
+  area_invalid: {
+    luxury: 'Forgive me, I do not recognise that town. Please choose one below, or select “Other” to type a different town.',
+    friendly: 'Hmm, I don’t know that town 🤔 Tap one below, or pick “Other” to type a different one.',
+  },
+  browse_area_invalid: {
+    luxury: 'Forgive me, I do not recognise that town. Please choose one below, or select “Anywhere”.',
+    friendly: 'Hmm, I don’t know that town 🤔 Tap one below, or pick “Anywhere”.',
+  },
+
+  // ── Small talk ─────────────────────────────────────────────────────────
+  small_hello: {
+    luxury: 'Hello, and welcome.',
+    friendly: 'Hi there! 👋',
+  },
+  small_hello_done: {
+    luxury: 'Hello again. How may I help you?',
+    friendly: 'Hi again! 👋 What can I help you with?',
+  },
+  small_thanks: {
+    luxury: 'You are most welcome.',
+    friendly: 'You’re welcome! 😊',
+  },
+  small_bye: {
+    luxury: 'Thank you for visiting Triangle Homes. I am here whenever you need me.',
+    friendly: 'Thanks for stopping by! 👋 I’m here whenever you need me.',
+  },
   sensitive_warning: {
     luxury:
       'For your security, please do not share details such as Social Security or card numbers here — we will never ask for them. I have removed it from our conversation.',

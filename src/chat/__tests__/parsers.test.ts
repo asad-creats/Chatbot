@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractAmounts,
+  findNearbyTown,
+  smallTalk,
   looksLikePlaceName,
   looksLikeQuestion,
   parseBeds,
@@ -59,12 +61,35 @@ describe('other answers', () => {
     expect(parsePhone('919.555.0142')).toEqual({ ok: true, value: '(919) 555-0142' });
     expect(parsePhone('+1 (984) 555-0199')).toEqual({ ok: true, value: '(984) 555-0199' });
     expect(parsePhone('555-0142').ok).toBe(false);
+    expect(parsePhone('1231231234')).toEqual({ ok: true, value: '(123) 123-1234' });
+    expect(parsePhone('000 000 0000').ok).toBe(false);
     expect(parseEmail('Jordan@Example.com')).toEqual({ ok: true, value: 'jordan@example.com' });
     expect(parseEmail('jordan@example').ok).toBe(false);
     expect(parseName("hi, I'm jordan lee")).toEqual({ ok: true, value: 'Jordan Lee' });
     expect(parseName('what are your hours?').ok).toBe(false);
     expect(parseName('my mom is sick').ok).toBe(false);
     expect(parseName('Will Mayfield').ok).toBe(true);
+  });
+
+  it('understands everyday timeline and pre-approval answers', () => {
+    expect(parseTimeline('in a couple months')).toEqual({ ok: true, value: '0-3 months' });
+    expect(parseTimeline('few months')).toEqual({ ok: true, value: '0-3 months' });
+    expect(parseTimeline('in about six months')).toEqual({ ok: true, value: '3-6 months' });
+    expect(parseTimeline('maybe in a year')).toEqual({ ok: true, value: '6+ months' });
+    expect(parseTimeline('summer').ok).toBe(true);
+    expect(parsePreApproval('working on it')).toEqual({ ok: true, value: 'no' });
+  });
+
+  it('recognises small talk and nearby towns', () => {
+    expect(smallTalk('Hi!')).toBe('hello');
+    expect(smallTalk('thank you so much')).toBe('thanks');
+    expect(smallTalk('bye')).toBe('bye');
+    expect(smallTalk('ok')).toBe('ack');
+    expect(smallTalk('Cary')).toBeNull();
+    expect(parseName('bye').ok).toBe(false);
+    expect(findNearbyTown('chapel hill')).toBe('Chapel Hill');
+    expect(findNearbyTown('Greenville, NC')).toBe('Greenville');
+    expect(findNearbyTown('two')).toBeNull();
   });
 
   it('tells place names from sentences', () => {

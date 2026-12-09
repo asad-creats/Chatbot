@@ -27,55 +27,84 @@ export interface LLMProvider {
 interface ProviderPreset {
   baseUrl: string;
   model: string;
+  /** Tried straight away when the main model is rate-limited (it has its own quota). */
+  fallbackModel?: string;
   keyEnv: string;
 }
 
 const PRESETS: Record<string, ProviderPreset> = {
-  groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', keyEnv: 'GROQ_API_KEY' },
+  groq: {
+    baseUrl: 'https://api.groq.com/openai/v1',
+    model: 'openai/gpt-oss-120b',
+    fallbackModel: 'openai/gpt-oss-20b',
+    keyEnv: 'GROQ_API_KEY',
+  },
   openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', keyEnv: 'OPENAI_API_KEY' },
 };
 
-function openAICompatible(name: string, baseUrl: string, apiKey: string, model: string): LLMProvider {
-  const reasoning = /gpt-oss|qwen3|^o\d/i.test(model);
+function openAICompatible(name: string, baseUrl: string, apiKey: string, model: string, fallbackModel?: string): LLMProvider {
   return {
     name,
     model,
     async complete(messages, { json = false, maxTokens = 400, temperature = 0.2 } = {}) {
-      const send = () =>
-        fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
+      const send = (m: string) => {
+        const reasoning = /gpt-oss|qwen3|^o\d/i.test(m);
+        return fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            model,
+            model: m,
             messages,
             temperature,
             // Reasoning models (gpt-oss) spend part of max_tokens thinking before
             // they answer: keep the thinking short and leave room for the reply.
-            max_tokens: reasoning ? maxTokens + 800 : maxTokens,
+            max_tokens: reasoning ? maxTokens + 500 : maxTokens,
             ...(reasoning ? { reasoning_effort: 'low' } : {}),
             ...(json ? { response_format: { type: 'json_object' } } : {}),
           }),
           signal: AbortSignal.timeout(20_000),
         });
+      };
 
-      let res = await send();
-      // Free tiers have a per-minute token limit. When the provider says "try
-      // again in a few seconds", wait once rather than failing the visitor.
+      let res = await send(model);
+      // Free tiers have a per-minute token limit. Try the fallback model (its own
+      // quota) at once; otherwise wait if the provider asks for only a few seconds.
       if (res.status === 429) {
-        const wait = retryAfterSeconds(res.headers.get('retry-after'), await res.clone().text().catch(() => ''));
-        if (wait !== null && wait <= 6) {
-          await new Promise((r) => setTimeout(r, Math.ceil(wait * 1000) + 250));
-          res = await send();
+        if (fallbackModel && fallbackModel !== model) {
+          res = await send(fallbackModel);
+        }
+        if (res.status === 429) {
+          const wait = retryAfterSeconds(res.headers.get('retry-after'), await res.clone().text().catch(() => ''));
+          if (wait !== null && wait <= 8) {
+            await new Promise((r) => setTimeout(r, Math.ceil(wait * 1000) + 250));
+            res = await send(fallbackModel ?? model);
+          }
         }
       }
       if (!res.ok) {
         const detail = await res.text().catch(() => '');
+        // JSON mode: Groq rejects a reply that isn't valid JSON but returns the
+        // text it generated. Hand that back and let the caller parse it leniently.
+        if (res.status === 400) {
+          const failed = failedGeneration(detail);
+          if (failed) return failed;
+        }
         throw new Error(`${name} API error ${res.status}: ${detail.slice(0, 300)}`);
       }
       const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
       return data.choices?.[0]?.message?.content ?? '';
     },
   };
+}
+
+function failedGeneration(body: string): string | null {
+  try {
+    const parsed = JSON.parse(body) as { error?: { failed_generation?: unknown } };
+    const text = parsed.error?.failed_generation;
+    return typeof text === 'string' && text.trim() ? text : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Seconds to wait from a Retry-After header or a "try again in 2.73s" message. */
@@ -98,5 +127,6 @@ export function getProvider(): LLMProvider | null {
     process.env.LLM_BASE_URL || preset.baseUrl,
     apiKey,
     process.env.LLM_MODEL || preset.model,
+    process.env.LLM_FALLBACK_MODEL || preset.fallbackModel,
   );
 }

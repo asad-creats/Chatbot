@@ -9,7 +9,8 @@ import { hasUngroundedPrices } from '../api/_lib/knowledge';
 type Call = { url: string; init: RequestInit };
 let calls: Call[] = [];
 let llmReply = '';
-let rateLimitOnce = false;
+let rateLimitCalls = 0;
+let failedGeneration = '';
 
 beforeEach(() => {
   calls = [];
@@ -18,9 +19,14 @@ beforeEach(() => {
     vi.fn(async (url: string, init: RequestInit) => {
       calls.push({ url, init });
       if (url.includes('/chat/completions')) {
-        if (rateLimitOnce) {
-          rateLimitOnce = false;
+        if (rateLimitCalls > 0) {
+          rateLimitCalls--;
           return new Response('{"error":{"message":"Rate limit reached. Please try again in 0.05s."}}', { status: 429 });
+        }
+        if (failedGeneration) {
+          const body = { error: { code: 'json_validate_failed', failed_generation: failedGeneration } };
+          failedGeneration = '';
+          return new Response(JSON.stringify(body), { status: 400 });
         }
         return new Response(JSON.stringify({ choices: [{ message: { content: llmReply } }] }), { status: 200 });
       }
@@ -75,12 +81,27 @@ describe('answer action', () => {
     expect(res).toMatchObject({ answer: '', confident: false });
   });
 
-  it('waits and retries once when the provider is rate-limited', async () => {
-    rateLimitOnce = true;
+  it('switches to the fallback model when rate-limited', async () => {
+    rateLimitCalls = 1;
     llmReply = JSON.stringify({ answer: 'We are open Monday to Saturday.', listingIds: [], confident: true, wantsHuman: false });
     const res = await post({ action: 'answer', question: 'hours?', voice: 'friendly' });
     expect(res.answer).toBe('We are open Monday to Saturday.');
-    expect(calls.filter((c) => c.url.includes('/chat/completions'))).toHaveLength(2);
+    const models = calls.filter((c) => c.url.includes('/chat/completions')).map((c) => JSON.parse(String(c.init.body)).model);
+    expect(models).toEqual(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+  });
+
+  it('waits briefly and retries when both models are rate-limited', async () => {
+    rateLimitCalls = 2;
+    llmReply = JSON.stringify({ answer: 'We are open Monday to Saturday.', listingIds: [], confident: true, wantsHuman: false });
+    const res = await post({ action: 'answer', question: 'hours?', voice: 'friendly' });
+    expect(res.answer).toBe('We are open Monday to Saturday.');
+    expect(calls.filter((c) => c.url.includes('/chat/completions'))).toHaveLength(3);
+  });
+
+  it('uses a plain-text reply when the model skips the JSON', async () => {
+    failedGeneration = 'I’m so sorry to hear that.';
+    const res = await post({ action: 'answer', question: 'my mom is sick', voice: 'friendly' });
+    expect(res).toMatchObject({ answer: 'I’m so sorry to hear that.', confident: true, listingIds: [] });
   });
 
   it('tells the widget to answer offline when no key is set', async () => {

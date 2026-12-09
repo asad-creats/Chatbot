@@ -34,7 +34,7 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 const listingLines = LISTINGS.map(
   (l) =>
-    `- ${l.id} | ${l.address}, ${l.city}, NC ${l.zip} | ${usd(l.price)} | ${l.type} | ${l.beds} bed / ${l.baths} bath | ${l.sqft.toLocaleString('en-US')} sq ft | built ${l.yearBuilt} | ${l.description}`,
+    `${l.id}|${l.address}, ${l.city}|${usd(l.price)}|${l.type}|${l.beds}bd/${l.baths}ba|${l.sqft}sqft|${l.yearBuilt}|${l.description}`,
 ).join('\n');
 
 const faqLines = FAQ.faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n');
@@ -67,7 +67,7 @@ Current date and time at the office: ${nowLabel} (office hours: ${a.officeHours.
 Areas served: ${a.areasServed.join(', ')}
 What we know about this visitor so far: ${Object.keys(profile).length ? JSON.stringify(profile) : 'nothing yet'}
 
-LISTINGS (id | address | price | type | beds/baths | size | year | description)
+LISTINGS (id|address|price|type|beds/baths|sqft|year built|description)
 ${listingLines}
 
 FAQ

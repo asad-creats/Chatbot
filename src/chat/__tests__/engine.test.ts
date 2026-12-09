@@ -83,6 +83,50 @@ describe('buyer qualification flow', () => {
     expect(engine.getState().step).toBe('buyer_budget');
   });
 
+  it('picks up several answers from one message and skips those questions', async () => {
+    const { engine, ask, lastBot } = setup();
+    await engine.start();
+    await engine.send('I want to buy a 3 bed house in Raleigh under 500k');
+    expect(ask).not.toHaveBeenCalled();
+    expect(engine.getState().profile).toMatchObject({ intent: 'buyer', area: 'Raleigh', beds: 3, budget: 'Up to $500,000' });
+    expect(engine.getState().step).toBe('buyer_timeline');
+    expect(lastBot()).toMatch(/When are you hoping to move/);
+  });
+
+  it('replies to small talk without the LLM and asks again', async () => {
+    const { engine, click, ask, botTexts } = setup();
+    await engine.start();
+    await engine.send('hi');
+    await click('Buying');
+    await engine.send('thanks');
+    expect(ask).not.toHaveBeenCalled();
+    expect(botTexts()).toMatch(/Hi there!.*So — buying, selling.*You’re welcome!.*Which area are you looking in\? 🏡/);
+    expect(botTexts()).not.toMatch(/guess/);
+  });
+
+  it('does not take random words as a town, but accepts nearby towns', async () => {
+    const { engine, click, botTexts } = setup();
+    await engine.start();
+    await click('Buying');
+    await engine.send('two');
+    expect(engine.getState().step).toBe('buyer_area');
+    expect(botTexts()).toMatch(/don’t know that town/);
+    await engine.send('fuquay varina');
+    expect(engine.getState().profile.area).toBe('Fuquay-Varina');
+    expect(engine.getState().step).toBe('buyer_budget');
+  });
+
+  it('shows each button once when the conversation is finished', async () => {
+    const { engine, click } = setup({ answer: '', confident: false });
+    await engine.start();
+    await click('Just browsing');
+    await click('Anywhere');
+    await click('No thanks');
+    await engine.send('do you have a pool?');
+    const labels = engine.quickReplies().map((r) => r.label);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
   it('accepts a name that starts with a question word', async () => {
     const { engine, ask } = setup();
     await engine.start();

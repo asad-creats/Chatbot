@@ -69,6 +69,39 @@ export function findArea(text: string): string | null {
   return null;
 }
 
+/**
+ * Towns around the Triangle that we don't list in but an agent can still help
+ * with. Typed at the area question, these get the "just outside our usual
+ * patch" reply; other unknown words ("two", "cheap") are not taken as a town.
+ */
+const NEARBY_TOWNS = [
+  'Chapel Hill', 'Carrboro', 'Hillsborough', 'Morrisville', 'Holly Springs', 'Fuquay-Varina', 'Fuquay Varina',
+  'Garner', 'Knightdale', 'Wendell', 'Zebulon', 'Rolesville', 'Youngsville', 'Clayton', 'Pittsboro', 'Mebane',
+  'Creedmoor', 'Butner', 'Louisburg', 'Smithfield', 'Angier', 'Sanford', 'Wake County', 'Chatham County',
+  'Research Triangle Park', 'RTP', 'Brier Creek', 'North Hills', 'Downtown Raleigh', 'Downtown Durham',
+];
+
+/** A nearby town we don't list in, or a "Town, NC" the visitor typed. */
+export function findNearbyTown(text: string): string | null {
+  const t = norm(text);
+  const town = NEARBY_TOWNS.find((n) => new RegExp(`\\b${n.toLowerCase().replace(/[-\s]/g, '[-\\s]?')}\\b`).test(t));
+  if (town) return town === 'Fuquay Varina' ? 'Fuquay-Varina' : town;
+  const nc = /^([\p{L} .'’-]+?),?\s+(nc|north carolina)$/iu.exec(text.trim());
+  if (nc && looksLikePlaceName(nc[1])) return nc[1].replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+  return null;
+}
+
+/** Greetings, thanks, goodbyes and fillers: replied to by the script, not the LLM. */
+export type SmallTalk = 'hello' | 'thanks' | 'bye' | 'ack';
+export function smallTalk(text: string): SmallTalk | null {
+  const t = norm(text).replace(/[!.,?🙂😊👋]+/gu, '').trim();
+  if (/^(hi+|hey+|hello+|hiya|howdy|yo|greetings|good (morning|afternoon|evening))( there| again)?$/.test(t)) return 'hello';
+  if (/^(thanks|thank you|thank u|thx|ty|cheers|appreciate it|much appreciated)( so much| a lot| very much)?$/.test(t)) return 'thanks';
+  if (/^(bye+|goodbye|good bye|see ya|see you|cya|later|that'?s all|that is all|nothing else|i'?m done|all done)$/.test(t)) return 'bye';
+  if (/^(ok+|okay|k|kk|cool|great|nice|alright|all right|got it|hmm+|lol|haha+|wow|awesome)$/.test(t)) return 'ack';
+  return null;
+}
+
 // ─── Budget ───────────────────────────────────────────────────────────────
 export interface BudgetValue {
   label: string; // shown in the lead record
@@ -175,7 +208,20 @@ export function parseTimeline(text: string): Parsed<Timeline> {
   if (t === '3–6 months' || t === '3-6 months') return ok('3-6 months');
   if (t === '6+ months') return ok('6+ months');
   if (/\b(asap|now|immediately|right away|soon|this month|next month|few weeks|couple (of )?weeks)\b/.test(t)) return ok('0-3 months');
-  if (/\b(next year|no rush|not sure|someday|eventually|a while|later|just exploring)\b/.test(t)) return ok('6+ months');
+  if (/\b(a |one |1 )?(couple|few|two|three)( of)? months\b/.test(t)) return ok('0-3 months');
+  if (/\b(four|five|six) months\b|\bhalf a year\b|\bsix months\b/.test(t)) return ok('3-6 months');
+  if (/\b(next year|no rush|not sure|someday|eventually|a while|later|just exploring|a year|years)\b/.test(t)) return ok('6+ months');
+  // "this spring", "by summer": months from now until the middle of that season.
+  const season = /\b(spring|summer|fall|autumn|winter)\b/.exec(t);
+  if (season) {
+    const mid = { spring: 3, summer: 6, fall: 9, autumn: 9, winter: 0 }[season[1] as 'spring'];
+    const ahead = (mid - new Date().getMonth() + 12) % 12;
+    return ok(ahead <= 3 ? '0-3 months' : ahead <= 6 ? '3-6 months' : '6+ months');
+  }
+  if (/\b(end of (the )?year|this year|by christmas|holidays)\b/.test(t)) {
+    const ahead = 11 - new Date().getMonth();
+    return ok(ahead <= 3 ? '0-3 months' : ahead <= 6 ? '3-6 months' : '6+ months');
+  }
   const m = /(\d+)\s*(week|wk|month|mo|year|yr)/.exec(t);
   if (m) {
     const n = parseInt(m[1], 10);
@@ -194,6 +240,7 @@ export function parsePreApproval(text: string): Parsed<PreApproval> {
   if (/\b(not sure|unsure|don'?t know|idk|maybe|no idea)\b/.test(t)) return ok('not sure');
   // Check negatives first so "not pre-approved" isn't read as a yes.
   if (/\b(no|nope|not yet|nah|haven'?t|have not|not (been |yet )?(pre-?)?approved)\b/.test(t)) return ok('no');
+  if (/\b(working on it|in progress|applying|applied|waiting|pending|getting (it|one|pre-?approved)|about to|soon)\b/.test(t)) return ok('no');
   if (/\b(yes|yep|yeah|yup|cash|pre-?approved|approved|have a letter)\b/.test(t)) return ok('yes');
   return fail;
 }
@@ -227,6 +274,7 @@ export function parseName(text: string): Parsed<string> {
   if (words.length < 1 || words.length > 4 || t.length < 2 || t.length > 60) return fail;
   if (!/^[\p{L}][\p{L}'’.\- ]*$/u.test(t)) return fail;
   if (readsLikeSentence(t)) return fail; // "my mom is sick" isn't a name
+  if (smallTalk(t)) return fail; // nor is "bye" or "cool"
   if (/^(no|yes|skip|none|n\/a|nope|ok|okay|sure|thanks|thank you|hi|hello|hey|buying|selling)$/i.test(t)) return fail;
   // Title-case each word for the CRM ("jordan lee" → "Jordan Lee").
   return ok(words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
@@ -237,8 +285,9 @@ export function parsePhone(text: string): Parsed<string> {
   const digits = text.replace(/\D/g, '');
   const ten = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
   if (ten.length !== 10) return fail;
-  // NANP: area code and exchange can't start with 0 or 1.
-  if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(ten)) return fail;
+  // Any 10 digits is accepted (people try the demo with made-up numbers, and an
+  // agent can always correct one); only reject obvious junk like 0000000000.
+  if (/^(\d)\1{9}$/.test(ten) || ten === '0123456789') return fail;
   return ok(`(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}`);
 }
 
