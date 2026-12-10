@@ -925,8 +925,28 @@ export class ChatEngine {
       this.set({ extraReplies: this.state.profile.handoffRequested ? [] : [AGENT_REPLY] });
     }
 
+    // A question can answer the open intent question by itself ("any 3 beds in
+    // Cary under 450k?" means buying): take it and move on instead of asking
+    // "buying, selling, or just browsing?" again.
+    if (this.state.step === 'intent' && (await this.inferIntentFrom(question))) return;
+
     // Return the visitor to where they were in the flow.
     await this.reprompt(true);
+  }
+
+  private async inferIntentFrom(text: string): Promise<boolean> {
+    const parsed = parseIntent(text);
+    const intent = parsed.ok ? parsed.value : looksLikeHomeSearch(text) ? 'buyer' : null;
+    if (!intent) return false;
+    this.setProfile({ intent });
+    this.markAnswered('intent');
+    if (intent === 'buyer') {
+      this.prefillBuyer(text);
+      await this.advanceBuyer();
+    } else {
+      await this.goTo(intent === 'seller' ? 'seller_address' : 'browse_area');
+    }
+    return true;
   }
 
   private history(): HistoryItem[] {
@@ -1050,4 +1070,11 @@ export class ChatEngine {
       conversationId: this.state.conversationId,
     });
   }
+}
+
+/** "3 bed homes in Cary", "condos under 400k": a visitor shopping for a home. */
+function looksLikeHomeSearch(text: string): boolean {
+  const t = text.toLowerCase();
+  return /\b\d+\s*-?\s*(bed|beds|bedroom|bedrooms|br|bd)\b/.test(t) ||
+    /\b(homes?|houses?|condos?|townhomes?|townhouses?)\b.*\b(for sale|under|below|available|in)\b/.test(t);
 }

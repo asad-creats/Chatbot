@@ -93,7 +93,7 @@ async function answer(body: Record<string, unknown>): Promise<Response> {
       { json: true, maxTokens: 350, temperature: 0.2 },
     );
     const parsed = parseModelReply(raw);
-    let text = typeof parsed.answer === 'string' ? parsed.answer.trim().slice(0, 900) : '';
+    let text = typeof parsed.answer === 'string' ? stripListingIds(parsed.answer).slice(0, 900) : '';
     let confident = parsed.confident !== false && Boolean(text);
     const listingIds = Array.isArray(parsed.listingIds) ? parsed.listingIds.filter((id) => LISTING_IDS.has(id)).slice(0, 3) : [];
 
@@ -109,6 +109,16 @@ async function answer(body: Record<string, unknown>): Promise<Response> {
     console.error('[answer] LLM call failed', err);
     return json({ error: 'LLM_ERROR' }, 502);
   }
+}
+
+/** Internal listing ids ("th-103") are for the cards, never for the visitor's eyes. */
+export function stripListingIds(answer: string): string {
+  let out = answer;
+  for (const id of LISTING_IDS) {
+    const esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(new RegExp(`\\s*[(\\[]\\s*(?:id[:\\s]*)?${esc}\\s*[)\\]]|\\b${esc}\\b`, 'gi'), '');
+  }
+  return out.replace(/\s+([.,;:!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
 }
 
 type ModelReply = Partial<{ answer: string; listingIds: string[]; confident: boolean; wantsHuman: boolean }>;

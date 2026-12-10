@@ -66,6 +66,26 @@ describe('buyer qualification flow', () => {
     expect(engine.quickReplies().map((r) => r.label)).toContain('$300–500k');
   });
 
+  it('takes a home-search question as the answer to "buying or selling?"', async () => {
+    const { engine, ask, lastBot } = setup();
+    await engine.start();
+    await engine.send('Do you have any 3 bed homes in Cary under 450k? Also what is your commission?');
+    expect(ask).toHaveBeenCalledOnce();
+    const p = engine.getState().profile;
+    expect(p.intent).toBe('buyer');
+    expect(p.area).toBe('Cary');
+    expect(lastBot()).not.toMatch(/buying, selling, or just browsing/);
+    expect(engine.getState().step).not.toBe('intent');
+  });
+
+  it('still asks "buying or selling?" after a question that does not say', async () => {
+    const { engine, lastBot } = setup();
+    await engine.start();
+    await engine.send('What are your office hours?');
+    expect(engine.getState().step).toBe('intent');
+    expect(lastBot()).toMatch(/buying, selling, or just browsing/);
+  });
+
   it('does not take a personal remark as the area, and asks again', async () => {
     const { engine, click, ask, botTexts } = setup({ answer: "I'm so sorry to hear that. I hope she feels better soon." });
     await engine.start();
