@@ -291,6 +291,37 @@ export function parsePhone(text: string): Parsed<string> {
   return ok(`(${ten.slice(0, 3)}) ${ten.slice(3, 6)}-${ten.slice(6)}`);
 }
 
+const PHONE_IN_TEXT = /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/;
+const EMAIL_IN_TEXT = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
+
+/** A phone number anywhere in a message ("call me at 919-555-0142 after 5"). */
+export function findPhone(text: string): string | null {
+  const m = PHONE_IN_TEXT.exec(text);
+  if (!m) return null;
+  const p = parsePhone(m[0]);
+  return p.ok ? p.value : null;
+}
+
+/** An email address anywhere in a message. */
+export function findEmail(text: string): string | null {
+  const m = EMAIL_IN_TEXT.exec(text);
+  return m ? m[0].toLowerCase() : null;
+}
+
+/**
+ * The message with any phone number and email taken out, so "Ana Ruiz,
+ * 919-555-0142" leaves "Ana Ruiz" for the name parser.
+ */
+export function withoutContactDetails(text: string): string {
+  return text
+    .replace(PHONE_IN_TEXT, ' ')
+    .replace(EMAIL_IN_TEXT, ' ')
+    .replace(/\b(my (phone|cell|number|email)( number)? is|phone|cell|number|email|and|at)\b/gi, ' ')
+    .replace(/[,;:|/]+|\s[–—-]+\s/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function parseEmail(text: string): Parsed<string> {
   const t = text.trim().toLowerCase();
   if (t.length > 254) return fail;

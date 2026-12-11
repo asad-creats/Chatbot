@@ -17,6 +17,9 @@ import { AREAS, getListing, formatPrice, LISTINGS } from './knowledge';
 import {
   findArea,
   findBedsInQuestion,
+  findEmail,
+  findPhone,
+  withoutContactDetails,
   findNearbyTown,
   isSkip,
   smallTalk,
@@ -378,9 +381,22 @@ export class ChatEngine {
       this.set({});
       return this.say([{ key: 'greeting', vars: { timeOfDay: timeOfDay(this.deps.now()) } }]);
     }
+    const step = this.state.step;
+
+    // A phone number or email can arrive in any message ("Ana, 919-555-0142",
+    // "call me at …"). Keep it, so we never ask for something we already have.
+    if (!fromButton && step !== 'contact_phone' && step !== 'contact_email') {
+      const { phone } = this.captureContactDetails(input);
+      if (phone && !withoutContactDetails(input) && step !== 'contact_name') {
+        // The message was just a number, typed at some other question.
+        await this.say([{ key: 'phone_noted', vars: { phone } }]);
+        if (this.state.contactPurpose) return this.nextContactStep();
+        return this.reprompt(false);
+      }
+    }
+
     if (!fromButton && wantsHuman(input)) return this.startHandoff();
 
-    const step = this.state.step;
     if (step === 'done') {
       const small = fromButton ? null : smallTalk(input);
       return small ? this.replySmallTalk(small) : this.answerQuestion(input);
@@ -418,6 +434,18 @@ export class ChatEngine {
     if (step === 'buyer_area') return 'area_invalid' as const;
     if (step === 'browse_area') return 'browse_area_invalid' as const;
     return 'didnt_catch' as const;
+  }
+
+  /** Saves a phone number or email found in a message, unless we already have one. */
+  private captureContactDetails(text: string): { phone: string | null; email: string | null } {
+    const p = this.state.profile;
+    const phone = findPhone(text);
+    const email = findEmail(text);
+    const patch: Partial<LeadProfile> = {};
+    if (phone && !p.phone) patch.phone = phone;
+    if (email && !p.email) Object.assign(patch, { email, emailAsked: true });
+    if (Object.keys(patch).length) this.setProfile(patch);
+    return { phone, email };
   }
 
   private async replySmallTalk(kind: SmallTalk) {
@@ -611,7 +639,8 @@ export class ChatEngine {
       }
 
       case 'contact_name': {
-        const n = parseName(input);
+        // "Ana Ruiz, 919-555-0142": the number was already kept; parse the rest.
+        const n = parseName(withoutContactDetails(input));
         if (!n.ok) {
           if (REFUSAL.test(input)) return this.declineContact().then(() => true);
           return false;

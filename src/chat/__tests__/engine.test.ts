@@ -226,6 +226,50 @@ describe('seller and viewing flows', () => {
     expect(submitted.at(-1)?.score).toBe('WARM');
   });
 
+  it('does not ask for a phone number given together with the name', async () => {
+    const { engine, submitted, botTexts } = setup();
+    await engine.bookViewing('th-103');
+    await engine.send('Ana Ruiz, 919-555-0111');
+    expect(engine.getState().profile).toMatchObject({ name: 'Ana Ruiz', phone: '(919) 555-0111' });
+    expect(botTexts()).not.toMatch(/What number should we call/);
+    expect(submitted.at(-1)).toMatchObject({ name: 'Ana Ruiz', phone: '(919) 555-0111' });
+    expect(submitted.at(-1)?.viewingRequest).toMatch(/118 Maple Crest Ct/);
+  });
+
+  it('reuses a number typed earlier in the chat for a later viewing', async () => {
+    const { engine, click, botTexts } = setup();
+    await engine.start();
+    await click('Buying');
+    await engine.send('you can reach me at (919) 555-0111');
+    await engine.bookViewing('th-105');
+    await engine.send('Ana Ruiz');
+    expect(botTexts()).not.toMatch(/What number should we call/);
+    expect(botTexts()).toMatch(/booked in!.*\(919\) 555-0111.*2715 Beaver Pond Ln/);
+  });
+
+  it('notes a bare number typed at another question instead of reading it as a budget', async () => {
+    const { engine, click, lastBot } = setup();
+    await engine.start();
+    await click('Buying');
+    await click('Cary');
+    await engine.send('9195550111');
+    expect(engine.getState().profile).toMatchObject({ phone: '(919) 555-0111', budget: '' });
+    expect(engine.getState().step).toBe('buyer_budget');
+    expect(lastBot()).toMatch(/budget/);
+  });
+
+  it('asks for the phone once across a handoff and a viewing', async () => {
+    const { engine, click, botTexts } = setup();
+    await engine.talkToAgent();
+    await engine.send('Ana Ruiz');
+    await engine.send('919 555 0111');
+    await click('Continue');
+    await engine.bookViewing('th-104');
+    const phoneQuestions = botTexts().split(' | ').filter((t) => /number should (they|we) call|best number/.test(t));
+    expect(phoneQuestions).toHaveLength(1);
+    expect(botTexts()).toMatch(/booked in!.*904 Laurel Bluff Dr/);
+  });
+
   it('redacts sensitive data and re-asks', async () => {
     const { engine, click } = setup();
     await engine.start();

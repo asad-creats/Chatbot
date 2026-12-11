@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   extractAmounts,
+  findEmail,
   findNearbyTown,
+  findPhone,
   smallTalk,
+  withoutContactDetails,
   looksLikePlaceName,
   looksLikeQuestion,
   parseBeds,
@@ -78,6 +81,15 @@ describe('other answers', () => {
     expect(parseTimeline('maybe in a year')).toEqual({ ok: true, value: '6+ months' });
     expect(parseTimeline('summer').ok).toBe(true);
     expect(parsePreApproval('working on it')).toEqual({ ok: true, value: 'no' });
+  });
+
+  it('finds contact details inside a message', () => {
+    expect(findPhone('call me at 919-555-0111 after 5')).toBe('(919) 555-0111');
+    expect(findPhone('+1 (919) 555 0111')).toBe('(919) 555-0111');
+    expect(findPhone('budget is $450,000')).toBeNull();
+    expect(findEmail('Ana, ana.ruiz@example.com')).toBe('ana.ruiz@example.com');
+    expect(withoutContactDetails('Ana Ruiz, 919-555-0111')).toBe('Ana Ruiz');
+    expect(withoutContactDetails('Mary-Jane Lee - my number is 9195550111')).toBe('Mary-Jane Lee');
   });
 
   it('recognises small talk and nearby towns', () => {

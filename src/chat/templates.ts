@@ -245,6 +245,11 @@ export const TEMPLATES = {
     friendly: 'Hmm, I don’t know that town 🤔 Tap one below, or pick “Anywhere”.',
   },
 
+  phone_noted: {
+    luxury: 'Thank you, I have noted {phone} as the best number for you.',
+    friendly: 'Got it, I’ve saved {phone} as your number 📱',
+  },
+
   // ── Small talk ─────────────────────────────────────────────────────────
   small_hello: {
     luxury: 'Hello, and welcome.',
