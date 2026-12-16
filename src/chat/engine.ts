@@ -208,6 +208,8 @@ export class ChatEngine {
   private queue: Promise<void> = Promise.resolve();
   private deps: EngineDeps;
   private msgSeq = 0;
+  /** Lead sends go out one at a time, so a later update never lands before the first save. */
+  private submitQueue: Promise<unknown> = Promise.resolve();
 
   constructor(voice: Voice, deps: Partial<EngineDeps> = {}) {
     this.deps = { ...defaultDeps, ...deps };
@@ -834,7 +836,13 @@ export class ChatEngine {
     const wantsEmail = purpose === 'qualify' || purpose === 'seller' || purpose === 'updates';
     if (!p.name) return this.goTo('contact_name');
     if (!p.phone) return this.goTo('contact_phone');
-    if (wantsEmail && !p.emailAsked) return this.goTo('contact_email');
+    if (wantsEmail && !p.emailAsked) {
+      // Email is optional, so save the lead now: a visitor who leaves at the
+      // email question still reaches the sheet. The answer re-sends the same
+      // lead id, which updates that row instead of adding a new one.
+      this.saveLead();
+      return this.goTo('contact_email');
+    }
     return this.completeContact(purpose);
   }
 
@@ -1076,18 +1084,24 @@ export class ChatEngine {
       voice: this.state.voice,
     });
     this.set({ leadSaved: true });
-    if (!this.deps.persist) {
-      void this.deps.submit(lead);
-      return;
+    if (this.deps.persist) {
+      storage.saveLead(lead);
+      this.persistConversation();
     }
-    storage.saveLead(lead);
-    this.persistConversation();
-    void this.deps.submit(lead).then((res) => {
-      storage.patchLead(lead.id, {
-        summary: res.summary || lead.summary,
-        delivery: { ...res.delivery, at: new Date().toISOString() },
-      });
-    });
+    // The same lead can be sent twice (before and after the email question).
+    // Send in order, so the sheet row always ends with the newest details.
+    const send = this.submitQueue.then(() => this.deps.submit(lead));
+    this.submitQueue = send.catch(() => undefined);
+    if (!this.deps.persist) return;
+    void send.then(
+      (res) => {
+        storage.patchLead(lead.id, {
+          summary: res.summary || lead.summary,
+          delivery: { ...res.delivery, at: new Date().toISOString() },
+        });
+      },
+      () => undefined,
+    );
   }
 
   private logUnanswered(question: string) {

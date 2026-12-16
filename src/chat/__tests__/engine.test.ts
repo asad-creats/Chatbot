@@ -49,8 +49,10 @@ describe('buyer qualification flow', () => {
     await engine.send('919 555 0142');
     await click('Skip');
     expect(engine.getState().step).toBe('done');
-    expect(submitted).toHaveLength(1);
-    expect(submitted[0]).toMatchObject({ name: 'Jordan Lee', phone: '(919) 555-0142', score: 'HOT', intent: 'buyer', area: 'Cary' });
+    // Saved once before the optional email question, then again (same id) after it.
+    expect(submitted).toHaveLength(2);
+    expect(new Set(submitted.map((l) => l.id)).size).toBe(1);
+    expect(submitted.at(-1)).toMatchObject({ name: 'Jordan Lee', phone: '(919) 555-0142', score: 'HOT', intent: 'buyer', area: 'Cary' });
     expect(lastBot()).toMatch(/reach out shortly/);
   });
 
@@ -214,6 +216,59 @@ describe('seller and viewing flows', () => {
     await engine.send('919-555-0100');
     await engine.send('pat@example.com');
     expect(submitted.at(-1)).toMatchObject({ intent: 'seller', score: 'HOT', area: 'Apex', email: 'pat@example.com' });
+  });
+
+  it('saves a seller who leaves at the optional email question', async () => {
+    const { engine, submitted, click } = setup();
+    await engine.start();
+    await click('Selling');
+    await engine.send('12 Oak Street, Apex');
+    await click('Condo');
+    await click('3–6 months');
+    await click('Not yet');
+    await engine.send('Pat Rivera');
+    await engine.send('919-555-0100');
+    expect(engine.getState().step).toBe('contact_email');
+    expect(submitted).toHaveLength(1);
+    expect(submitted[0]).toMatchObject({
+      intent: 'seller',
+      name: 'Pat Rivera',
+      phone: '(919) 555-0100',
+      propertyAddress: '12 Oak Street, Apex',
+      propertyType: 'Condo',
+      timeline: '3–6 months',
+      hadValuation: 'No',
+      email: '',
+    });
+  });
+
+  it('sends the email update only after the first save has finished', async () => {
+    const done: string[] = [];
+    let first = true;
+    const engine = new ChatEngine('friendly', {
+      typingDelay: () => 0,
+      persist: false,
+      now: () => new Date('2026-12-08T15:00:00Z'),
+      ask: async () => ({ answer: 'ok', listingIds: [], confident: true, wantsHuman: false }),
+      submit: async (lead) => {
+        const slow = first;
+        first = false;
+        if (slow) await new Promise((r) => setTimeout(r, 30)); // first send is slow
+        done.push(lead.email || '(no email)');
+        return { summary: lead.summary, delivery: { sheet: 'sent', crm: 'skipped' } };
+      },
+    });
+    await engine.start();
+    await engine.send('Selling');
+    await engine.send('12 Oak Street, Apex');
+    await engine.send('Condo');
+    await engine.send('3-6 months');
+    await engine.send('no');
+    await engine.send('Pat Rivera');
+    await engine.send('919-555-0100');
+    await engine.send('pat@example.com');
+    await new Promise((r) => setTimeout(r, 60));
+    expect(done.join(',')).toBe('(no email),pat@example.com');
   });
 
   it('books a viewing from a listing card', async () => {
